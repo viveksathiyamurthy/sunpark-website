@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sun Park Home Stay</title>
-<meta name="claude:search" content="Website for Sun Park Home Stay, an 11-room homestay in Malvan on the Konkan coast: illustrated hero of the sea, Sindhudurg Fort and coconut palms, double and family rooms with extra-bed prices, a board of the 11 rooms showing which are free or booked tonight, nearby sights with distances, how to get there, and links to book on Agoda or send an enquiry. Sea blue, palm green and sun gold, like a holiday rental homepage.">
+<meta name="claude:search" content="Website for Sun Park Home Stay, an 11-room homestay in Malvan on the Konkan coast: illustrated hero of the sea, Sindhudurg Fort and coconut palms, rooms with 1 to 5 beds and extra-bed prices, a board of the 11 rooms showing which are free or booked tonight, nearby sights with distances, how to get there, and links to book on Agoda or send an enquiry. Sea blue, palm green and sun gold, like a holiday rental homepage.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -198,7 +198,7 @@ footer a{color:#fff8e6}
   <div class="copy">
     <div class="place">Malvan, Sindhudurg, Maharashtra</div>
     <h1>Stay by the Malvan sea</h1>
-    <p>Sun Park Home Stay has 11 rooms in Malvan, from doubles to family rooms for up to five, a short walk from the Malvan Marine Sanctuary and close to Sindhudurg Fort.</p>
+    <p>Sun Park Home Stay has 11 rooms in Malvan, each with 1 to 5 beds, a short walk from the Malvan Marine Sanctuary and close to Sindhudurg Fort.</p>
     <div class="row"><a class="btn" href="#book">Book your stay</a><a class="btn ghost" href="#rooms">See the rooms</a></div>
   </div>
 </section>
@@ -206,14 +206,14 @@ footer a{color:#fff8e6}
 <section class="facts" aria-label="At a glance">
   <div><b>11</b>rooms</div>
   <div><b>8</b>air-conditioned rooms</div>
-  <div><b>5</b>beds in the largest family room</div>
+  <div><b>5</b>beds in the largest room</div>
   <div><b>90 m</b>to Malvan Marine Sanctuary</div>
 </section>
 
 <section class="band" id="rooms">
   <div class="wrap">
-    <h2>11 rooms for couples, families and groups</h2>
-    <p class="lead">8 rooms are air-conditioned and 3 are not. Double rooms sleep two, family rooms three to five, and every room can take one more.</p>
+    <h2>11 rooms, 1 to 5 beds each</h2>
+    <p class="lead">8 rooms are air-conditioned and 3 are not. Every room can take one more guest on an extra bed or mattress.</p>
     <div class="rgrid" id="roomList" style="margin-top:22px"></div>
     <h3 style="margin-top:32px">At Sun Park</h3>
     <ul class="amen" id="amen"></ul>
@@ -234,7 +234,7 @@ footer a{color:#fff8e6}
   </div>
 </section>
 <!-- AVAILABILITY:START -->
-<script type="application/json" id="availData">{"date":"2026-12-16","updated":"2026-12-16T16:40+05:30","rooms":[["Double, AC",0],["Double, AC",0],["Double, AC",0],["Double, AC",0],["Double, non-AC",0],["Double, non-AC",0],["Double, non-AC",0],["Family, 5 beds",0],["Family, 4 beds",0],["Family, 4 beds",0],["Family, 3 beds",0]]}</script>
+<script type="application/json" id="availData">{"date":"2026-12-16","updated":"2026-12-16T16:40+05:30","rooms":[["1 double bed, AC",0],["1 double bed, AC",0],["1 double bed, AC",0],["1 double bed, AC",0],["1 double bed, non-AC",0],["1 double bed, non-AC",0],["1 double bed, non-AC",0],["5 beds, AC",0],["4 beds, AC",0],["4 beds, AC",0],["3 beds, AC",0]]}</script>
 <!-- AVAILABILITY:END -->
 
 <section class="band near" id="nearby">
@@ -269,7 +269,7 @@ footer a{color:#fff8e6}
       <h2>Good to know</h2>
       <ul class="policy">
         <li><b>Children aged 3 to 7</b> stay free.</li>
-        <li><b>Extra bed</b> in a double room: ₹100. <b>Extra mattress</b> in a family room: ₹200.</li>
+        <li><b>Extra bed</b> in a room with 1 double bed: ₹100. <b>Extra mattress</b> in a room with 3, 4 or 5 beds: ₹200.</li>
         <li><b>Taxes:</b> any change in government taxes is charged at check-out.</li>
         <li><b>Check-in and check-out times:</b> please ask us when you book.</li>
       </ul>
@@ -296,7 +296,7 @@ footer a{color:#fff8e6}
         <label>Check out<input id="eOut" type="date" required></label>
         <label>Adults<input id="eAd" type="number" min="1" value="2"></label>
         <label>Children<input id="eCh" type="number" min="0" value="0"></label>
-        <label class="full">Room<select id="eRoom"><option>Any room</option><option>Double room, AC</option><option>Double room, non-AC</option><option>Family room, 3 beds</option><option>Family room, 4 beds</option><option>Family room, 5 beds</option><option>Several rooms for a group</option></select></label>
+        <label class="full">Room<select id="eRoom"><option>Any room</option><option>1 double bed, AC</option><option>1 double bed, non-AC</option><option>3 beds, AC</option><option>4 beds, AC</option><option>5 beds, AC</option><option>Several rooms for a group</option></select></label>
         <label class="full">Message<textarea id="eMsg" rows="3" placeholder="Occasion, arrival time, extra beds..."></textarea></label>
         <div class="full"><button class="btn" type="submit">Prepare enquiry</button></div>
       </form>
@@ -328,11 +328,11 @@ const $=id=>document.getElementById(id);
 const bed=(n)=>`<svg viewBox="0 0 46 30" aria-hidden="true"><rect x="2" y="12" width="42" height="10" rx="3" fill="var(--sunk)"/><rect x="2" y="6" width="${n==2?18:10}" height="8" rx="3" fill="#5cc6cf"/>${n==2?'<rect x="24" y="6" width="18" height="8" rx="3" fill="#5cc6cf"/>':''}<path d="M4 22v6M42 22v6" stroke="var(--ink)" stroke-width="3"/></svg>`;
 const room=(name,ac,icons,sleeps)=>`<div><span class="tag${ac?'':' non'}">${ac?'AC':'Non-AC'}</span><div class="bedrow">${icons}</div><b>${name}</b><small>${sleeps}</small></div>`;
 $('roomList').innerHTML=[
- room('Double room',true,bed(2),'4 rooms · sleeps 2, or 3 with an extra bed for ₹100'),
- room('Double room',false,bed(2),'3 rooms · sleeps 2, or 3 with an extra bed for ₹100'),
- room('Family room, 5 beds',true,bed(1).repeat(5),'1 room · sleeps 5, or 6 with an extra mattress for ₹200'),
- room('Family room, 4 beds',true,bed(1).repeat(4),'2 rooms · sleeps 4, or 5 with an extra mattress for ₹200'),
- room('Family room, 3 beds',true,bed(1).repeat(3),'1 room · sleeps 3, or 4 with an extra mattress for ₹200')
+ room('1 double bed',true,bed(2),'4 rooms · sleeps 2, or 3 with an extra bed for ₹100'),
+ room('1 double bed',false,bed(2),'3 rooms · sleeps 2, or 3 with an extra bed for ₹100'),
+ room('5 beds',true,bed(1).repeat(5),'1 room · sleeps 5, or 6 with an extra mattress for ₹200'),
+ room('4 beds',true,bed(1).repeat(4),'2 rooms · sleeps 4, or 5 with an extra mattress for ₹200'),
+ room('3 beds',true,bed(1).repeat(3),'1 room · sleeps 3, or 4 with an extra mattress for ₹200')
 ].join('');
 
 const ic={

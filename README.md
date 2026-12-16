@@ -21,7 +21,7 @@ The owner app keeps rooms and bookings in the artifact's shared database (`claud
 The website's "Rooms tonight" section shows the 11 rooms as squares: white is available, dark is booked. Its data is the one line of JSON between `<!-- AVAILABILITY:START -->` and `<!-- AVAILABILITY:END -->` in `index.html`:
 
 ```json
-{"date":"YYYY-MM-DD","updated":"YYYY-MM-DDTHH:MM+05:30","rooms":[["Double, AC",0], ...]}
+{"date":"YYYY-MM-DD","updated":"YYYY-MM-DDTHH:MM+05:30","rooms":[["1 double bed, AC",0], ...]}
 ```
 
 - `date` is tonight's date in India time. If it isn't today when a guest opens the page, the board shows every room as available and asks them to call or WhatsApp.
