@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sun Park Home Stay</title>
-<meta name="claude:search" content="Website for Sun Park Home Stay, an 11-room homestay in Malvan on the Konkan coast: illustrated hero of the sea, Sindhudurg Fort and coconut palms, double and family rooms in two wings with extra-bed prices, nearby sights with distances, how to get there, and links to book on Agoda or send an enquiry. Sea blue, palm green and sun gold, like a holiday rental homepage.">
+<meta name="claude:search" content="Website for Sun Park Home Stay, an 11-room homestay in Malvan on the Konkan coast: illustrated hero of the sea, Sindhudurg Fort and coconut palms, double and family rooms with extra-bed prices, nearby sights with distances, how to get there, and links to book on Agoda or send an enquiry. Sea blue, palm green and sun gold, like a holiday rental homepage.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -59,12 +59,10 @@ header .btn{padding:10px 18px;min-height:44px}
 
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
 @media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
-.wing{background:var(--panel);border-radius:18px;padding:20px}
-.wing h3{font-size:22px}
 .muted{color:var(--soft)}
 .muted b{color:var(--ink)}
-.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.rgrid div{background:var(--bg);border-radius:12px;padding:12px 14px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.rgrid>div{background:var(--panel);border-radius:14px;padding:16px}
 .rgrid b{display:block;font-size:16px}
 .rgrid small{display:block;color:var(--soft);font-size:14px}
 .bedrow{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}
@@ -198,20 +196,9 @@ footer a{color:#fff8e6}
 
 <section class="band" id="rooms">
   <div class="wrap">
-    <h2>11 rooms in two wings</h2>
-    <p class="lead">Take a double room for two, or a family room in the new wing for three to five.</p>
-    <div class="two" style="margin-top:22px">
-      <article class="wing">
-        <h3>Old wing: 7 double rooms</h3>
-        <p class="muted">4 AC rooms and 3 non-AC rooms. Each room's bed sleeps 2. Add an extra bed for a third guest for <b>₹100</b>.</p>
-        <div class="rgrid" id="oldRooms"></div>
-      </article>
-      <article class="wing">
-        <h3>New wing: 4 family rooms</h3>
-        <p class="muted">One room with 5 beds, two with 4 beds and one with 3 beds. Add one extra mattress to any of them for <b>₹200</b>.</p>
-        <div class="rgrid" id="newRooms"></div>
-      </article>
-    </div>
+    <h2>11 rooms for couples, families and groups</h2>
+    <p class="lead">8 rooms are air-conditioned and 3 are not. Double rooms sleep two, family rooms three to five, and every room can take one more.</p>
+    <div class="rgrid" id="roomList" style="margin-top:22px"></div>
     <h3 style="margin-top:32px">At Sun Park</h3>
     <ul class="amen" id="amen"></ul>
   </div>
@@ -249,7 +236,7 @@ footer a{color:#fff8e6}
       <h2>Good to know</h2>
       <ul class="policy">
         <li><b>Children aged 3 to 7</b> stay free.</li>
-        <li><b>Extra bed</b> in an old-wing room: ₹100. <b>Extra mattress</b> in a new-wing room: ₹200.</li>
+        <li><b>Extra bed</b> in a double room: ₹100. <b>Extra mattress</b> in a family room: ₹200.</li>
         <li><b>Taxes:</b> any change in government taxes is charged at check-out.</li>
         <li><b>Check-in and check-out times:</b> please ask us when you book.</li>
       </ul>
@@ -276,7 +263,7 @@ footer a{color:#fff8e6}
         <label>Check out<input id="eOut" type="date" required></label>
         <label>Adults<input id="eAd" type="number" min="1" value="2"></label>
         <label>Children<input id="eCh" type="number" min="0" value="0"></label>
-        <label class="full">Room<select id="eRoom"><option>Any room</option><option>Double room, AC (old wing)</option><option>Double room, non-AC (old wing)</option><option>Family room, 3 beds (new wing)</option><option>Family room, 4 beds (new wing)</option><option>Family room, 5 beds (new wing)</option><option>Several rooms for a group</option></select></label>
+        <label class="full">Room<select id="eRoom"><option>Any room</option><option>Double room, AC</option><option>Double room, non-AC</option><option>Family room, 3 beds</option><option>Family room, 4 beds</option><option>Family room, 5 beds</option><option>Several rooms for a group</option></select></label>
         <label class="full">Message<textarea id="eMsg" rows="3" placeholder="Occasion, arrival time, extra beds..."></textarea></label>
         <div class="full"><button class="btn" type="submit">Prepare enquiry</button></div>
       </form>
@@ -307,8 +294,13 @@ const CONTACT={phone:'+91 94225 84768',whatsapp:'+91 94225 84768',email:''};
 const $=id=>document.getElementById(id);
 const bed=(n)=>`<svg viewBox="0 0 46 30" aria-hidden="true"><rect x="2" y="12" width="42" height="10" rx="3" fill="var(--sunk)"/><rect x="2" y="6" width="${n==2?18:10}" height="8" rx="3" fill="#5cc6cf"/>${n==2?'<rect x="24" y="6" width="18" height="8" rx="3" fill="#5cc6cf"/>':''}<path d="M4 22v6M42 22v6" stroke="var(--ink)" stroke-width="3"/></svg>`;
 const room=(name,ac,icons,sleeps)=>`<div><span class="tag${ac?'':' non'}">${ac?'AC':'Non-AC'}</span><div class="bedrow">${icons}</div><b>${name}</b><small>${sleeps}</small></div>`;
-$('oldRooms').innerHTML=room('4 double rooms',true,bed(2),'Sleeps 2 each, or 3 with an extra bed')+room('3 double rooms',false,bed(2),'Sleeps 2 each, or 3 with an extra bed');
-$('newRooms').innerHTML=[5,4,4,3].map(n=>room(`${n}-bed room`,true,bed(1).repeat(n),`Sleeps ${n}, or ${n+1} with an extra mattress`)).join('');
+$('roomList').innerHTML=[
+ room('Double room',true,bed(2),'4 rooms · sleeps 2, or 3 with an extra bed for ₹100'),
+ room('Double room',false,bed(2),'3 rooms · sleeps 2, or 3 with an extra bed for ₹100'),
+ room('Family room, 5 beds',true,bed(1).repeat(5),'1 room · sleeps 5, or 6 with an extra mattress for ₹200'),
+ room('Family room, 4 beds',true,bed(1).repeat(4),'2 rooms · sleeps 4, or 5 with an extra mattress for ₹200'),
+ room('Family room, 3 beds',true,bed(1).repeat(3),'1 room · sleeps 3, or 4 with an extra mattress for ₹200')
+].join('');
 
 const ic={
  ac:'<rect x="4" y="8" width="32" height="12" rx="3" fill="var(--sea)"/><path d="M10 26c0 3 2 3 2 6M20 26c0 3 2 3 2 6M30 26c0 3 2 3 2 6" stroke="#5cc6cf" stroke-width="2.5" fill="none" stroke-linecap="round"/>',
