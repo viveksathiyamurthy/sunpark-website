@@ -4,7 +4,7 @@ Two pages for Sun Park Home Stay, a whole-house homestay in Malvan, Sindhudurg, 
 
 | Folder | What it is | Who uses it |
 |---|---|---|
-| `index.html` | Public website: the house (8 bedrooms, 8 bathrooms, up to 16 adults), amenities, nearby sights, getting here, good to know, links to Agoda and Google, enquiry form | Guests |
+| `index.html` | Public website: 11 rooms in two wings with extra-bed prices, amenities, nearby sights, getting here, good to know, links to Agoda and Google, enquiry form | Guests |
 | `owners/index.html` | Reservation calendar: rooms by day, bookings with guest details, status and source, today's arrivals and departures | Owners |
 
 ## Where they run now
@@ -18,10 +18,16 @@ The owner app keeps rooms and bookings in the artifact's shared database (`claud
 
 ## Where the website facts come from
 
-From the Agoda listing (https://www.agoda.com/en-in/sun-park-home-stay/hotel/malvan-in.html), read on 16 Dec 2026: entire house, 8 bedrooms (4 double, 4 single), 8 bathrooms, max 16 adults, air conditioning, TV, Wi-Fi, balcony/terrace, private entrance, desk, free parking; distances to Malvan Marine Sanctuary 90 m, Rock Garden 1.4 km, Sindhudurg Fort 1.7 km, Tsunami Island 2.2 km, Rameshwar Temple 6.8 km; Goa airport about 100 km, Kankavli station about 30 km; children 3 to 7 stay free.
+Rooms, from the owner (16 Dec 2026): 11 rooms, 8 AC and 3 non-AC.
+- Old wing: 7 double rooms (4 AC, 3 non-AC). The bed sleeps 2; an extra bed for a third guest is ₹100.
+- New wing: 4 family rooms with 5, 4, 4 and 3 beds. One extra mattress can be added to any of them for ₹200. These are shown as AC (8 AC rooms minus the 4 in the old wing).
+
+From the Agoda listing (https://www.agoda.com/en-in/sun-park-home-stay/hotel/malvan-in.html), read on 16 Dec 2026: TV, Wi-Fi, balcony/terrace, free parking; distances to Malvan Marine Sanctuary 90 m, Rock Garden 1.4 km, Sindhudurg Fort 1.7 km, Tsunami Island 2.2 km, Rameshwar Temple 6.8 km; Goa airport about 100 km, Kankavli station about 30 km; children 3 to 7 stay free. Agoda's room layout (one 8-bedroom house) is out of date and is not used.
+
+The site shows no reviews or testimonials, by the owner's choice.
 
 ## Still to do
 
 - Add an email address: fill in `CONTACT.email` at the top of the script in `index.html` (empty values stay hidden).
-- Confirm check-in and check-out times and the cancellation rule.
+- Confirm check-in and check-out times, the cancellation rule and room prices.
 - Add real photos of the house (the page uses illustrations for now).
