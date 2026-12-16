@@ -21,14 +21,14 @@ The owner app keeps rooms and bookings in the artifact's shared database (`claud
 The website's "Rooms tonight" section shows the 11 rooms as squares: white is available, dark is booked. Its data is the one line of JSON between `<!-- AVAILABILITY:START -->` and `<!-- AVAILABILITY:END -->` in `index.html`:
 
 ```json
-{"date":"YYYY-MM-DD","updated":"YYYY-MM-DDTHH:MM+05:30","rooms":[["1 double bed, AC",0], ...]}
+{"updated":"YYYY-MM-DDTHH:MM+05:30","rooms":[["1 double bed, AC",[["2026-12-20","2026-12-22"]]], ...]}
 ```
 
-- `date` is tonight's date in India time. If it isn't today when a guest opens the page, the board shows every room as available and asks them to call or WhatsApp.
-- `rooms` lists the owner app's rooms in their calendar order, with each room's `web` name and 1 for booked or 0 for available.
-- A room is booked tonight when a booking for it has status `confirmed` or `checked-in` and `checkIn <= tonight < checkOut`. Enquiries and cancelled bookings don't count.
+- `rooms` lists the owner app's rooms in calendar order: each room's `web` name and its booked stays for the next 60 days as `[checkIn, checkOut]` pairs. A stay counts when its status is `confirmed` or `checked-in`. Enquiries and cancelled bookings don't.
+- The page works out tonight's date in India time and marks a room booked when `checkIn <= tonight < checkOut`, so the board stays right overnight between updates.
+- If `updated` is more than 36 hours old, the board shows every room as available and asks guests to call or WhatsApp.
 
-A scheduled task updates the live page from the owner app's database about once an hour. Only booked/free goes onto the website, never guest names or phone numbers. The copy of `index.html` in this repo isn't updated by the task.
+A scheduled task ("Sun Park: update Rooms tonight board") rewrites that line on the live page from the owner app's database every 4 hours. Only room names and dates go onto the website, never guest names or phone numbers. The copy of `index.html` in this repo isn't updated by the task.
 
 ## Where the website facts come from
 

@@ -74,14 +74,14 @@ header .btn{padding:10px 18px;min-height:44px}
 .amen svg{width:40px;height:40px;flex:none}
 
 .avail{padding-top:0}
-.ahead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.ahead{max-width:820px;display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
 .ahead .lead{margin:0}
 .akey{display:flex;gap:18px;font-size:14.5px;color:var(--soft)}
 .akey span{display:flex;align-items:center;gap:8px}
 .sq{display:inline-block;width:18px;height:18px;border-radius:5px;background:#fff;border:2px solid #b9c7c4}
 .sq.bk{background:#123f4a;border-color:#123f4a}
 .board{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-bottom:12px}
-@media(min-width:1100px){.board{grid-template-columns:repeat(11,minmax(0,1fr))}}
+@media(min-width:760px){.board{grid-template-columns:repeat(6,minmax(0,1fr));max-width:820px}}
 :root[data-theme=dark] .board div.bk{border-color:#3d7f8f}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .board div.bk{border-color:#3d7f8f}}
 .board div{aspect-ratio:1;border-radius:12px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;background:#fff;color:#10262b;border:2px solid #d7e0de}
@@ -234,7 +234,7 @@ footer a{color:#fff8e6}
   </div>
 </section>
 <!-- AVAILABILITY:START -->
-<script type="application/json" id="availData">{"date":"2026-12-16","updated":"2026-12-16T16:40+05:30","rooms":[["1 double bed, AC",0],["1 double bed, AC",0],["1 double bed, AC",0],["1 double bed, AC",0],["1 double bed, non-AC",0],["1 double bed, non-AC",0],["1 double bed, non-AC",0],["5 beds, AC",0],["4 beds, AC",0],["4 beds, AC",0],["3 beds, AC",0]]}</script>
+<script type="application/json" id="availData">{"updated":"2026-12-16T16:45+05:30","rooms":[["1 double bed, AC",[]],["1 double bed, AC",[]],["1 double bed, AC",[]],["1 double bed, AC",[]],["1 double bed, non-AC",[]],["1 double bed, non-AC",[]],["1 double bed, non-AC",[]],["5 beds, AC",[]],["4 beds, AC",[]],["4 beds, AC",[]],["3 beds, AC",[]]]}</script>
 <!-- AVAILABILITY:END -->
 
 <section class="band near" id="nearby">
@@ -387,13 +387,14 @@ $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.write
 let a=null;try{a=JSON.parse(document.getElementById('availData').textContent)}catch{}
 const rooms=a&&Array.isArray(a.rooms)?a.rooms:[];
 const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata'}).format(new Date());
-const fresh=a&&a.date===today;
-const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.getElementById('board').innerHTML=rooms.map((r,i)=>{const bk=fresh&&r[1];return `<div class="${bk?'bk':''}" aria-label="Room ${i+1}, ${esc(r[0])}, ${bk?'booked':'available'}"><b>${i+1}</b><span>${esc(r[0])}</span><em>${bk?'Booked':'Available'}</em></div>`}).join('');
-const free=rooms.filter(r=>!(fresh&&r[1])).length;
+const isBooked=r=>Array.isArray(r[1])&&r[1].some(x=>Array.isArray(x)&&x[0]<=today&&today<x[1]);
 const up=a&&a.updated?new Date(a.updated):null;
+const fresh=up&&!isNaN(up)&&(Date.now()-up)<36*3600e3;
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('board').innerHTML=rooms.map((r,i)=>{const bk=fresh&&isBooked(r);return `<div class="${bk?'bk':''}" aria-label="Room ${i+1}, ${esc(r[0])}, ${bk?'booked':'available'}"><b>${i+1}</b><span>${esc(r[0])}</span><em>${bk?'Booked':'Available'}</em></div>`}).join('');
+const free=rooms.filter(r=>!(fresh&&isBooked(r))).length;
 const when=up&&!isNaN(up)?up.toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'';
-if(fresh){document.getElementById('availSum').textContent=`${free} of ${rooms.length} rooms available tonight`;document.getElementById('availNote').textContent=`Updated ${when}, about once an hour. Call or WhatsApp to confirm before you travel.`}
+if(fresh){document.getElementById('availSum').textContent=`${free} of ${rooms.length} rooms available tonight`;document.getElementById('availNote').textContent=`Bookings last checked ${when}. Call or WhatsApp to confirm before you travel.`}
 else{document.getElementById('availSum').textContent='Call or WhatsApp us for tonight\'s availability';document.getElementById('availNote').textContent=when?`Room status was last updated ${when}.`:''}
 }
 </script>
