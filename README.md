@@ -18,7 +18,7 @@ The owner app keeps rooms and bookings in the artifact's shared database (`claud
 
 ## Where the website facts come from
 
-From the Agoda listing (https://www.agoda.com/en-in/sun-park-home-stay/hotel/malvan-in.html), read on 16 Dec 2026: entire house, 8 bedrooms (4 double, 4 single), 8 bathrooms, max 16 adults, air conditioning, TV, Wi-Fi, balcony/terrace, private entrance, desk, free parking; distances to Malvan Marine Sanctuary 90 m, Rock Garden 1.4 km, Sindhudurg Fort 1.7 km, Tsunami Island 2.2 km, Rameshwar Temple 6.8 km; Goa airport about 100 km, Kankavli station about 30 km; children 3 to 7 stay free. The listing had no guest reviews, so none are quoted.
+From the Agoda listing (https://www.agoda.com/en-in/sun-park-home-stay/hotel/malvan-in.html), read on 16 Dec 2026: entire house, 8 bedrooms (4 double, 4 single), 8 bathrooms, max 16 adults, air conditioning, TV, Wi-Fi, balcony/terrace, private entrance, desk, free parking; distances to Malvan Marine Sanctuary 90 m, Rock Garden 1.4 km, Sindhudurg Fort 1.7 km, Tsunami Island 2.2 km, Rameshwar Temple 6.8 km; Goa airport about 100 km, Kankavli station about 30 km; children 3 to 7 stay free.
 
 ## Still to do
 
