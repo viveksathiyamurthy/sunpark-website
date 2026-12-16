@@ -4,57 +4,69 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sun Park Home Stay</title>
-<meta name="claude:search" content="Website for Sun Park Home Stay, an 11-room homestay in Malvan on the Konkan coast: illustrated hero of the sea, Sindhudurg Fort and coconut palms, rooms with 1 to 5 beds and extra-bed prices, a sideways photo gallery that slides on its own back and forth of the rooms ending with the bathroom, with a full-screen viewer, an availability checker where guests pick dates and see which of the 11 rooms are free, partly free or booked, then send a WhatsApp booking request, nearby sights with distances, how to get there, and links to book on Agoda or send an enquiry. Sea blue, palm green and sun gold, like a holiday rental homepage.">
+<meta name="claude:search" content="Website for Sun Park Home Stay, an 11-room homestay in Malvan on the Konkan coast: a hero of soft teal circles, a teal, mint and coral look with light serif headlines and pill-shaped menu, rooms with 1 to 5 beds and extra-bed prices, a sideways photo gallery that slides on its own back and forth of the rooms ending with the bathroom, with a full-screen viewer, an availability checker where guests pick dates and see which of the 11 rooms are free, partly free or booked, then send a WhatsApp booking request, nearby sights with distances, how to get there, and links to book on Agoda or send an enquiry. Sea blue, palm green and sun gold, like a holiday rental homepage.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#fffdf7,#0c1d24);--ink:light-dark(#10262b,#eef2ec);--soft:light-dark(#4b6066,#aebfbf);
---sea:light-dark(#0e5b6e,#0b4352);--green:#1d4b36;--sun:#f4a51c;--sunk:light-dark(#b85c0a,#f4a51c);
---panel:light-dark(#f3efe2,#12303a);--line:light-dark(#e2dac5,#22424c)}
+--bg:light-dark(#ffffff,#021f1f);--ink:light-dark(#161517,#e6efef);--soft:light-dark(#4d5c5c,#a9c2c1);
+--sea:light-dark(#005453,#00403f);--deep:#003b3a;--green:#005453;--sun:#f55d5d;--btn:#d94444;--sunk:light-dark(#005453,#7fd3d1);
+--mint:#e6efef;--mint2:#c6eceb;--aqua:#16aba9;
+--panel:light-dark(#e6efef,#0a3332);--line:light-dark(#cfdede,#1d4a49)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
 img,svg{max-width:100%;display:block}
 a{color:inherit}
-h1,h2,h3{line-height:1.05;margin:0 0 .45em;font-weight:800}
-h1{font-size:clamp(38px,6vw,62px);letter-spacing:-.02em}
-h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.015em}
-h3{font-size:20px;font-weight:700}
+h1,h2,h3{line-height:1.08;margin:0 0 .45em}
+h1,h2{font-family:Newsreader,Georgia,serif;font-weight:400;letter-spacing:-.025em}
+h1{font-size:clamp(46px,7.4vw,88px);line-height:1}
+h2{font-size:clamp(34px,4.6vw,56px);color:light-dark(var(--sea),var(--ink))}
+h3{font-size:20px;font-weight:600}
+.eye{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--soft);margin-bottom:14px}
+.eye::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sun)}
 p{margin:0 0 1em;max-width:64ch}
 .band{padding-block:clamp(40px,6vw,84px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 .lead{font-size:18.5px;color:var(--soft)}
 .note{font-size:13.5px;color:var(--soft)}
-.btn{font:600 16px Outfit,sans-serif;border:0;border-radius:999px;padding:12px 22px;min-height:46px;cursor:pointer;background:var(--sun);color:#1b1405;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
-.btn:hover{background:#ffb93e}
-.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn{font:500 16px Outfit,sans-serif;border:0;border-radius:999px;padding:12px 24px;min-height:46px;cursor:pointer;background:var(--btn);color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{background:#c43636}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}
 .btn.ghost:hover{background:rgba(255,255,255,.12)}
 :focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 .row{display:flex;gap:12px;flex-wrap:wrap}
 
-header{position:sticky;top:0;z-index:10;background:var(--sea);color:#fff8e6}
-header .in{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px)}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;text-decoration:none;margin-right:auto;white-space:nowrap}
-nav{display:flex;gap:2px;overflow-x:auto}
-nav a{text-decoration:none;padding:10px 12px;border-radius:8px;white-space:nowrap;font-weight:600;font-size:15.5px}
-nav a:hover{background:rgba(255,255,255,.12)}
-header .btn{padding:10px 18px;min-height:44px}
+header{position:fixed;top:0;left:0;right:0;z-index:10;color:#fff;pointer-events:none}
+header .in{display:flex;align-items:center;gap:6px;padding:16px max(2.4vw,12px)}
+header .in>*{pointer-events:auto}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;text-decoration:none;margin-right:auto;white-space:nowrap;padding:6px 16px 6px 8px}
+.logo,nav a{background:rgba(0,52,51,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:999px;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+nav{display:flex;gap:6px}
+nav a{text-decoration:none;padding:10px 18px;white-space:nowrap;font-weight:500;font-size:15px}
+nav a:hover{background:rgba(0,84,83,.92)}
+header .btn{padding:10px 22px;min-height:42px;margin-left:4px}
 @media(max-width:860px){nav{display:none}}
 
-.hero{position:relative;background:var(--sea);color:#fff8e6;overflow:hidden}
-.hero svg{width:100%;height:clamp(360px,58vh,580px)}
-.hero .copy{position:absolute;inset:0;padding:clamp(28px,5vw,64px) max(5vw,16px);display:flex;flex-direction:column;align-items:flex-start}
-.hero .copy p{font-size:clamp(17px,1.6vw,20px);max-width:36ch;color:#fff6dc}
-.hero h1{max-width:12ch}
-.hero .copy{background:linear-gradient(90deg,rgba(8,40,50,.72),rgba(8,40,50,.35) 45%,transparent 65%)}
-.place{font-weight:700;font-size:17px;margin-bottom:10px;color:#fff1c4}
-@media(max-width:640px){.hero .copy{position:static;background:var(--sea)!important;padding-bottom:36px}.hero svg{height:260px}}
+.hero{position:relative;min-height:clamp(600px,96vh,900px);overflow:hidden;color:#fff;background:linear-gradient(180deg,#012524 0%,#004241 26%,#3f8586 52%,#a9cbcc 74%,#e6efef 100%);isolation:isolate}
+.hero .orb{position:absolute;left:50%;border-radius:50%;translate:-50% 0;z-index:-1;pointer-events:none}
+.hero .o1{top:-46vh;width:max(118vw,900px);aspect-ratio:1;background:radial-gradient(circle at 50% 38%,rgba(0,84,83,0) 48%,rgba(0,40,40,.45) 72%,rgba(0,30,30,.8) 100%);box-shadow:inset 0 0 0 1.5px rgba(160,220,218,.35)}
+.hero .o2{bottom:calc(-1 * max(70vw,560px));width:max(90vw,760px);aspect-ratio:1;background:radial-gradient(circle at 50% 8%,rgba(255,255,255,.7),rgba(230,239,239,.35) 22%,rgba(198,236,235,.55) 46%,rgba(230,239,239,.9) 70%);box-shadow:inset 0 3px 0 rgba(255,255,255,.95),inset 0 0 60px rgba(0,84,83,.25),0 -18px 60px rgba(0,59,58,.25)}
+.hero .o3{bottom:calc(-1 * max(70vw,560px) + max(90vw,760px) - 70px);width:min(46vw,520px);height:110px;border-radius:50%;background:radial-gradient(ellipse at 50% 30%,rgba(0,84,83,.35),rgba(0,84,83,0) 70%);filter:blur(6px)}
+.hero .copy{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(130px,19vh,190px) max(5vw,16px) 40px}
+.hero h1{max-width:13ch;margin-bottom:.35em}
+.hero .copy p{font-size:clamp(17px,1.6vw,20px);max-width:44ch;color:rgba(255,255,255,.82);margin-inline:auto}
+.place{font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:22px;color:rgba(255,255,255,.75);display:flex;align-items:center;gap:8px}
+.place::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sun)}
+.hero .row{justify-content:center;margin-top:8px}
+.down{position:absolute;left:50%;bottom:28px;translate:-50% 0;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:var(--sea);text-decoration:none;box-shadow:inset 0 0 0 1px rgba(0,84,83,.25);background:rgba(255,255,255,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:22px}
+.down:hover{background:rgba(255,255,255,.7)}
+@media(max-width:640px){.hero{min-height:640px}.hero .copy{padding-top:120px}}
 
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;background:var(--green);color:#fff8e6;padding:22px max(5vw,16px)}
-.facts div{max-width:300px}
-.facts b{display:block;font-size:clamp(32px,4vw,46px);line-height:1;color:var(--sun)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;background:var(--sea);color:var(--mint2);padding:clamp(28px,4vw,48px) max(5vw,16px)}
+.facts div{max-width:300px;border-top:1px solid rgba(198,236,235,.3);padding-top:14px}
+.facts b{display:block;font:400 clamp(38px,4.6vw,60px)/1 Newsreader,Georgia,serif;letter-spacing:-.02em;color:#fff;margin-bottom:6px}
 @media(max-width:700px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
@@ -62,13 +74,13 @@ header .btn{padding:10px 18px;min-height:44px}
 .muted{color:var(--soft)}
 .muted b{color:var(--ink)}
 .rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
-.rgrid>div{background:var(--panel);border-radius:14px;padding:16px}
+.rgrid>div{background:var(--panel);border-radius:22px;padding:20px}
 .rgrid b{display:block;font-size:16px}
 .rgrid small{display:block;color:var(--soft);font-size:14px}
 .bedrow{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}
 .bedrow svg{width:30px;height:20px}
-.tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 8px;border-radius:99px;margin-bottom:6px;background:var(--sea);color:#fff8e6}
-.tag.non{background:var(--line);color:var(--ink)}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 10px;border-radius:99px;margin-bottom:8px;background:var(--sea);color:#fff}
+.tag.non{background:var(--mint2);color:#005453}
 .amen{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px 18px;margin:0;padding:0;list-style:none}
 .amen li{display:flex;gap:12px;align-items:center;font-weight:600}
 .amen svg{width:40px;height:40px;flex:none}
@@ -83,55 +95,55 @@ header .btn{padding:10px 18px;min-height:44px}
 .ahead .lead{margin:0}
 .akey{display:flex;gap:6px 16px;font-size:14.5px;color:var(--soft);flex-wrap:wrap}
 .akey span{display:flex;align-items:center;gap:8px}
-.sq{display:inline-block;width:18px;height:18px;border-radius:5px;background:#fff;border:2px solid #b9c7c4}
-.sq.pt{background:#fbe3a6;border-color:#e2b54a}
-.sq.bk{background:#123f4a;border-color:#123f4a}
-.sq.sel{background:#fff;border-color:#e0890b;box-shadow:inset 0 0 0 2px #e0890b}
+.sq{display:inline-block;width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid #b5cccc}
+.sq.pt{background:var(--mint2);border-color:var(--aqua)}
+.sq.bk{background:#005453;border-color:light-dark(#005453,#16aba9)}
+.sq.sel{background:#fff;border-color:var(--sun);box-shadow:inset 0 0 0 2px var(--sun)}
 .board{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-bottom:12px}
 @media(min-width:760px){.board{grid-template-columns:repeat(6,minmax(0,1fr));max-width:820px}}
-.board button{min-height:124px;border-radius:12px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:6px;text-align:left;font:inherit;cursor:pointer;background:#fff;color:#10262b;border:2px solid #d7e0de}
-.board button.pt{background:#fbe3a6;border-color:#e2b54a}
-.board button.bk{background:#123f4a;color:#e6f0ee;border-color:#123f4a;cursor:not-allowed}
-:root[data-theme=dark] .board button.bk{border-color:#3d7f8f}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .board button.bk{border-color:#3d7f8f}}
-.board button[aria-pressed=true]{border-color:#e0890b;box-shadow:inset 0 0 0 2px #e0890b}
-.board b{font-size:22px;line-height:1}
+.board button{min-height:124px;border-radius:12px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:6px;text-align:left;font:inherit;cursor:pointer;background:#fff;color:#161517;border:2px solid #cfdede;border-radius:18px}
+.board button.pt{background:var(--mint2);border-color:var(--aqua)}
+.board button.bk{background:#005453;color:#e6efef;border-color:#005453;cursor:not-allowed}
+:root[data-theme=dark] .board button.bk{border-color:#16aba9}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .board button.bk{border-color:#16aba9}}
+.board button[aria-pressed=true]{border-color:var(--sun);box-shadow:inset 0 0 0 2px var(--sun)}
+.board b{font:400 26px/1 Newsreader,Georgia,serif}
 .board span{font-size:13px;line-height:1.25}
 .board em{font-style:normal;font-size:13px;font-weight:700;line-height:1.25}
 .pick{margin:0;font-weight:600;color:var(--ink)}
 .bk2 form{background:var(--bg)}
-.bk2 .cards a{background:var(--sea);color:#fff8e6;border:0}
-.bk2 .cards a:hover{background:#0b4a5a}
-.bk2 .cards span{color:#d6e6e8}
+.bk2 .cards a{background:var(--sea);color:#fff;border:0}
+.bk2 .cards a:hover{background:var(--deep)}
+.bk2 .cards span{color:var(--mint2)}
 .near{background:var(--panel)}
 .galw{position:relative;margin-top:22px}
 .gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:10px;scrollbar-width:thin}
-.gal button{all:unset;cursor:pointer;position:relative;flex:0 0 clamp(260px,42vw,520px);aspect-ratio:4/3;scroll-snap-align:start;border-radius:14px;overflow:hidden;background:var(--panel)}
+.gal button{all:unset;cursor:pointer;position:relative;flex:0 0 clamp(260px,42vw,520px);aspect-ratio:4/3;scroll-snap-align:start;border-radius:22px;overflow:hidden;background:var(--panel)}
 .gal button:focus-visible{outline:3px solid var(--sun);outline-offset:-3px}
 .gal img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
 .gal button:hover img{transform:scale(1.04)}
 .gal span{position:absolute;left:0;right:0;bottom:0;padding:18px 12px 8px;font-size:14px;font-weight:600;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6))}
-.galw>.ar{position:absolute;top:calc(50% - 5px);translate:0 -50%;z-index:1;border:0;border-radius:999px;width:46px;height:46px;font:700 22px Outfit,sans-serif;background:var(--sun);color:#1b1405;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.galw>.ar{position:absolute;top:calc(50% - 5px);translate:0 -50%;z-index:1;border:0;border-radius:999px;width:46px;height:46px;font:700 22px Outfit,sans-serif;background:var(--btn);color:#fff;cursor:pointer;box-shadow:0 2px 10px rgba(0,59,58,.3)}
 .galw>.ar:disabled{opacity:0;pointer-events:none}
 .galw>.l{left:-12px}.galw>.r{right:-12px}
 @media(max-width:700px){.gal button{flex-basis:82%}.galw>.ar{display:none}}
 @media(prefers-reduced-motion:reduce){.gal img{transition:none}}
 #lb{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100vh;margin:0}
-#lb::backdrop{background:rgba(5,14,18,.92)}
+#lb::backdrop{background:rgba(0,30,30,.93)}
 #lb figure{margin:0;height:100%;display:grid;grid-template-rows:1fr auto;place-items:center;padding:56px 64px 16px}
 #lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
-#lb figcaption{color:#fff8e6;font-size:16px;padding-top:10px;text-align:center}
+#lb figcaption{color:#e6efef;font-size:16px;padding-top:10px;text-align:center}
 #lb button{position:absolute;border:0;border-radius:999px;width:48px;height:48px;font:700 22px Outfit,sans-serif;background:rgba(255,255,255,.14);color:#fff;cursor:pointer}
-#lb button:hover{background:var(--sun);color:#1b1405}
+#lb button:hover{background:var(--btn);color:#fff}
 #lb .x{top:10px;right:12px}#lb .pv{left:10px;top:50%;translate:0 -50%}#lb .nx{right:10px;top:50%;translate:0 -50%}
 @media(max-width:640px){#lb figure{padding:56px 8px 72px}#lb .pv{left:calc(50% - 60px)}#lb .nx{right:calc(50% - 60px)}#lb .pv,#lb .nx{top:auto;bottom:12px;translate:none}}
 .places{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:26px}
 @media(max-width:1000px){.places{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:620px){.places{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.places article{background:var(--bg);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.places article{background:var(--bg);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
 .places svg{width:100%;height:120px}
 .places div{padding:12px 14px 14px}
-.places h3{font-size:17px;margin-bottom:6px}
+.places h3{font-size:17px;font-weight:600;margin-bottom:6px}
 .dist{display:flex;align-items:center;gap:8px;font-size:14.5px;color:var(--soft)}
 .dist i{display:block;height:6px;border-radius:3px;background:var(--sunk)}
 .dist b{color:var(--ink);white-space:nowrap}
@@ -142,28 +154,27 @@ header .btn{padding:10px 18px;min-height:44px}
 .steps p{margin:0;color:var(--soft)}
 .steps b{display:block;color:var(--ink);font-size:17.5px}
 .policy{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.policy li{border-left:4px solid var(--sun);padding:4px 0 4px 14px;color:var(--soft)}
+.policy li{border-top:1px solid var(--line);padding:12px 0 0 18px;color:var(--soft);position:relative}
+.policy li::before{content:"";position:absolute;left:0;top:21px;width:7px;height:7px;border-radius:50%;background:var(--sun)}
 .policy b{color:var(--ink)}
 
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0 10px}
 @media(max-width:620px){.cards{grid-template-columns:minmax(0,1fr)}}
-.cards a{display:flex;flex-direction:column;gap:6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:18px 20px;text-decoration:none}
+.cards a{display:flex;flex-direction:column;gap:6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:18px 20px;text-decoration:none}
 .cards a:hover{background:rgba(255,255,255,.14)}
 .cards b{font-size:20px}
-.cards span{color:#d6e6e8}
-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:var(--bg);color:var(--ink);border-radius:18px;padding:20px}
+.cards span{color:var(--mint2)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:var(--bg);color:var(--ink);border-radius:24px;padding:24px}
 form .full{grid-column:1/-1}
 @media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
 label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--soft)}
-input,select,textarea{font:16px Outfit,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px;width:100%}
+input,select,textarea{font:16px Outfit,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:46px;width:100%}
 #contactLine{font-size:19px;font-weight:600}#contactLine:empty{display:none}
 
-footer{background:#081419;color:#c9d6d6;padding:32px max(5vw,16px)}
+footer{background:var(--deep);color:#a9c2c1;padding:clamp(36px,5vw,64px) max(5vw,16px)}
 footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
-footer a{color:#fff8e6}
-.wave{animation:sway 7s ease-in-out infinite alternate}
-@keyframes sway{to{transform:translateX(-24px)}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wave{animation:none}}
+footer a{color:#fff}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -171,7 +182,7 @@ footer a{color:#fff8e6}
 <header>
   <div class="in">
     <a class="logo" href="#top" aria-label="Sun Park Home Stay, home">
-      <svg width="32" height="32" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="18" r="9" fill="#f4a51c"/><g stroke="#f4a51c" stroke-width="2.4" stroke-linecap="round"><path d="M17 2v4M5 8l3 3M29 8l-3 3M1 20h4M29 20h4"/></g><path d="M1 25c5-3 10-3 16 0s11 3 16 0v9H1z" fill="#5cc6cf"/></svg>
+      <svg width="32" height="32" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="18" r="9" fill="#f55d5d"/><g stroke="#f55d5d" stroke-width="2.4" stroke-linecap="round"><path d="M17 2v4M5 8l3 3M29 8l-3 3M1 20h4M29 20h4"/></g><path d="M1 25c5-3 10-3 16 0s11 3 16 0v9H1z" fill="#c6eceb"/></svg>
       Sun Park Home Stay
     </a>
     <nav aria-label="Main"><a href="#rooms">Rooms</a><a href="#photos">Photos</a><a href="#nearby">Nearby</a><a href="#getting-here">Getting here</a><a href="#good-to-know">Good to know</a></nav>
@@ -181,56 +192,14 @@ footer a{color:#fff8e6}
 
 <main id="top">
 <section class="hero" aria-label="Welcome">
-  <svg viewBox="0 0 1440 580" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Morning on the Malvan coast: the sea, Sindhudurg Fort on its island, coconut palms and the homestay">
-    <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e98a3c"/><stop offset=".6" stop-color="#f7c55f"/><stop offset="1" stop-color="#fde6a6"/></linearGradient>
-      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3aa6b5"/><stop offset="1" stop-color="#0e5b6e"/></linearGradient>
-      <radialGradient id="glow"><stop offset="0" stop-color="#fff3c4"/><stop offset=".4" stop-color="#ffd76a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient>
-    </defs>
-    <rect width="1440" height="580" fill="url(#sky)"/>
-    <circle cx="1060" cy="230" r="220" fill="url(#glow)"/>
-    <circle cx="1060" cy="230" r="72" fill="#fff1bd"/>
-    <rect y="318" width="1440" height="262" fill="url(#sea)"/>
-    <path d="M1000 318h120l-20 8h-80z" fill="#fff3c4" opacity=".6"/>
-    <path d="M960 346h200M990 372h140M1020 398h80" stroke="#fff3c4" stroke-width="4" stroke-linecap="round" opacity=".5"/>
-    <g transform="translate(240 0)">
-      <path d="M520 322c40-14 220-14 260 0z" fill="#3f6b3a"/>
-      <path d="M540 322v-46h18v-14h20v14h40v-12h22v12h40v-14h20v14h22v46z" fill="#a9825a"/>
-      <path d="M540 276h200v8H540z" fill="#8a6644"/>
-      <g fill="#8a6644"><rect x="548" y="268" width="8" height="8"/><rect x="600" y="268" width="8" height="8"/><rect x="660" y="268" width="8" height="8"/><rect x="720" y="268" width="8" height="8"/></g>
-      <path d="M626 322v-18a14 14 0 0128 0v18z" fill="#5a3f28"/>
-    </g>
-    <path class="wave" d="M0 420c60-10 120 10 180 0s120-10 180 0 120 10 180 0 120-10 180 0 120 10 180 0 120-10 180 0 120 10 180 0 120-10 180 0 120 10 180 0" stroke="#bfeaf0" stroke-width="3" fill="none" opacity=".55"/>
-    <path d="M0 440c200-18 420-22 640-10s240 36 380 40 320-12 420-22V580H0z" fill="#f1d49a"/>
-    <path d="M0 470c220-6 440 0 620 16s300 40 420 38 300-22 400-30V580H0z" fill="#4e8a3e"/>
-    <path d="M0 520c300-10 640 0 900 14s420 10 540 2V580H0z" fill="#2f6233"/>
-    <g>
-      <path d="M1040 404h250v120h-250z" fill="#fbecd0"/>
-      <path d="M1022 410l143-74 143 74z" fill="#b8562a"/><path d="M1165 336l143 74h-26l-117-60z" fill="#8f3f1c"/>
-      <path d="M1040 462h250v8h-250z" fill="#e3caa0"/>
-      <g fill="#3a6a6a"><rect x="1062" y="420" width="34" height="30"/><rect x="1118" y="420" width="34" height="30"/><rect x="1178" y="420" width="34" height="30"/><rect x="1234" y="420" width="34" height="30"/><rect x="1062" y="480" width="34" height="30"/><rect x="1234" y="480" width="34" height="30"/></g>
-      <rect x="1146" y="478" width="40" height="46" fill="#7b4a26"/>
-      <path d="M1040 470h250" stroke="#8a6644" stroke-width="3"/>
-      <g stroke="#8a6644" stroke-width="2"><path d="M1050 470v-12M1070 470v-12M1090 470v-12M1110 470v-12M1130 470v-12M1200 470v-12M1220 470v-12M1240 470v-12M1260 470v-12M1280 470v-12"/></g>
-      <path d="M1040 458h250" stroke="#8a6644" stroke-width="2"/>
-    </g>
-    <g>
-      <path d="M180 580c6-90 26-160 58-212" stroke="#6b4a2c" stroke-width="13" fill="none" stroke-linecap="round"/>
-      <g fill="#2c6a35"><path d="M238 368c-44-22-90-16-122 12 44-8 84-6 122-12z"/><path d="M238 368c22-46 66-62 106-56-38 12-72 30-106 56z"/><path d="M238 368c34-12 82 0 110 34-40-18-76-24-110-34z"/><path d="M238 368c-12-40-44-64-84-66 34 20 58 42 84 66z"/></g>
-      <path d="M940 580c-2-70-12-122-30-160" stroke="#6b4a2c" stroke-width="10" fill="none" stroke-linecap="round"/>
-      <g fill="#2c6a35"><path d="M910 420c34-20 72-14 96 10-34-6-64-6-96-10z"/><path d="M910 420c-16-34-50-46-80-40 28 8 54 22 80 40z"/><path d="M910 420c-26-6-62 2-84 28 30-14 56-20 84-28z"/></g>
-      <path d="M1390 580c-2-80-14-140-36-182" stroke="#6b4a2c" stroke-width="12" fill="none" stroke-linecap="round"/>
-      <g fill="#2c6a35"><path d="M1354 398c40-22 84-14 112 12-40-8-76-6-112-12z"/><path d="M1354 398c-20-40-60-54-94-48 32 10 62 26 94 48z"/><path d="M1354 398c-30-8-72 2-98 32 36-16 66-22 98-32z"/></g>
-    </g>
-    <g transform="translate(360 0)"><path d="M360 380h120l-16 18h-90z" fill="#b8562a"/><path d="M418 380v-54" stroke="#5a3f28" stroke-width="3"/><path d="M420 330l40 44h-40z" fill="#fff6e0"/></g>
-    <path d="M820 140q10-10 20 0q10-10 20 0M880 112q8-8 16 0q8-8 16 0" stroke="#8a4a1c" stroke-width="3" fill="none" stroke-linecap="round"/>
-  </svg>
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
   <div class="copy">
     <div class="place">Malvan, Sindhudurg, Maharashtra</div>
     <h1>Stay by the Malvan sea</h1>
     <p>Sun Park Home Stay has 11 rooms in Malvan, each with 1 to 5 beds, a short walk from the Malvan Marine Sanctuary and close to Sindhudurg Fort.</p>
     <div class="row"><a class="btn" href="#book">Book your stay</a><a class="btn ghost" href="#rooms">See the rooms</a></div>
   </div>
+  <a class="down" href="#rooms" aria-label="Scroll to the rooms">↓</a>
 </section>
 
 <section class="facts" aria-label="At a glance">
@@ -242,6 +211,7 @@ footer a{color:#fff8e6}
 
 <section class="band" id="rooms">
   <div class="wrap">
+    <div class="eye">Rooms</div>
     <h2>11 rooms, 1 to 5 beds each</h2>
     <p class="lead">8 rooms are air-conditioned and 3 are not. Every room can take one more guest on an extra bed or mattress.</p>
     <div class="rgrid" id="roomList" style="margin-top:22px"></div>
@@ -252,7 +222,8 @@ footer a{color:#fff8e6}
 
 <section class="band" id="photos">
   <div class="wrap">
-    <h2>Photos</h2>
+    <div class="eye">Photos</div>
+    <h2>Inside Sun Park</h2>
     <p class="lead">A look inside the rooms. The photos slide on their own. Swipe or use the arrows to look yourself, or tap a photo to see it bigger.</p>
     <div class="galw"><button class="ar l" type="button" aria-label="Scroll photos back">‹</button><div class="gal" id="gal"></div><button class="ar r" type="button" aria-label="Scroll more photos">›</button></div>
   </div>
@@ -304,6 +275,7 @@ lb.addEventListener('touchend',e=>{if(x0==null)return;const d=e.changedTouches[0
 
 <section class="band near" id="nearby">
   <div class="wrap">
+    <div class="eye">Nearby</div>
     <h2>Fort, island and reef within 3 km</h2>
     <p class="lead">Malvan's best-known sights are close by. Distances are from Sun Park.</p>
     <div class="places" id="places"></div>
@@ -313,6 +285,7 @@ lb.addEventListener('touchend',e=>{if(x0==null)return;const d=e.changedTouches[0
 <section class="band" id="getting-here">
   <div class="wrap two">
     <div>
+      <div class="eye">Travel</div>
       <h2>Getting here</h2>
       <div class="steps">
         <div>
@@ -331,6 +304,7 @@ lb.addEventListener('touchend',e=>{if(x0==null)return;const d=e.changedTouches[0
       <p class="note" style="margin-top:14px">The exact address is shared when your booking is confirmed.</p>
     </div>
     <div id="good-to-know">
+      <div class="eye">Before you book</div>
       <h2>Good to know</h2>
       <ul class="policy">
         <li><b>Children aged 3 to 7</b> stay free.</li>
@@ -344,6 +318,7 @@ lb.addEventListener('touchend',e=>{if(x0==null)return;const d=e.changedTouches[0
 
 <section class="band bk2" id="book" aria-labelledby="bookTitle">
   <div class="wrap">
+    <div class="eye">Booking</div>
     <h2 id="bookTitle">Check availability and book</h2>
     <p class="lead">Choose your dates, tap the rooms you want, and send us the request on WhatsApp. We'll confirm your booking and the price.</p>
     <div class="dates">
@@ -383,7 +358,7 @@ lb.addEventListener('touchend',e=>{if(x0==null)return;const d=e.changedTouches[0
 
 <footer>
   <div class="wrap">
-    <div><b style="color:#fff8e6;font-size:19px">Sun Park Home Stay</b><br>Malvan, Sindhudurg, Maharashtra</div>
+    <div><b style="color:#fff;font:400 26px Newsreader,Georgia,serif">Sun Park Home Stay</b><br>Malvan, Sindhudurg, Maharashtra</div>
     <div id="footContact"></div>
     <div><a href="https://www.agoda.com/en-in/sun-park-home-stay/hotel/malvan-in.html" target="_blank" rel="noopener">Agoda</a> · <a href="https://share.google/POmUbVWlh58rKbFbe" target="_blank" rel="noopener">Google</a></div>
     <div>© <span id="yr"></span> Sun Park Home Stay</div>
@@ -396,7 +371,7 @@ lb.addEventListener('touchend',e=>{if(x0==null)return;const d=e.changedTouches[0
 const CONTACT={phone:'+91 94225 84768',whatsapp:'+91 94225 84768',email:''};
 
 const $=id=>document.getElementById(id);
-const bed=(n)=>`<svg viewBox="0 0 46 30" aria-hidden="true"><rect x="2" y="12" width="42" height="10" rx="3" fill="var(--sunk)"/><rect x="2" y="6" width="${n==2?18:10}" height="8" rx="3" fill="#5cc6cf"/>${n==2?'<rect x="24" y="6" width="18" height="8" rx="3" fill="#5cc6cf"/>':''}<path d="M4 22v6M42 22v6" stroke="var(--ink)" stroke-width="3"/></svg>`;
+const bed=(n)=>`<svg viewBox="0 0 46 30" aria-hidden="true"><rect x="2" y="12" width="42" height="10" rx="3" fill="var(--sunk)"/><rect x="2" y="6" width="${n==2?18:10}" height="8" rx="3" fill="#16aba9"/>${n==2?'<rect x="24" y="6" width="18" height="8" rx="3" fill="#16aba9"/>':''}<path d="M4 22v6M42 22v6" stroke="var(--ink)" stroke-width="3"/></svg>`;
 const room=(name,ac,icons,sleeps)=>`<div><span class="tag${ac?'':' non'}">${ac?'AC':'Non-AC'}</span><div class="bedrow">${icons}</div><b>${name}</b><small>${sleeps}</small></div>`;
 $('roomList').innerHTML=[
  room('1 double bed',true,bed(2),'4 rooms · sleeps 2, or 3 with an extra bed for ₹100'),
@@ -407,24 +382,24 @@ $('roomList').innerHTML=[
 ].join('');
 
 const ic={
- ac:'<rect x="4" y="8" width="32" height="12" rx="3" fill="var(--sea)"/><path d="M10 26c0 3 2 3 2 6M20 26c0 3 2 3 2 6M30 26c0 3 2 3 2 6" stroke="#5cc6cf" stroke-width="2.5" fill="none" stroke-linecap="round"/>',
- tv:'<rect x="4" y="8" width="32" height="20" rx="3" fill="var(--sea)"/><rect x="8" y="12" width="24" height="12" rx="1" fill="#5cc6cf"/><path d="M14 34h12" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>',
+ ac:'<rect x="4" y="8" width="32" height="12" rx="3" fill="var(--sea)"/><path d="M10 26c0 3 2 3 2 6M20 26c0 3 2 3 2 6M30 26c0 3 2 3 2 6" stroke="#16aba9" stroke-width="2.5" fill="none" stroke-linecap="round"/>',
+ tv:'<rect x="4" y="8" width="32" height="20" rx="3" fill="var(--sea)"/><rect x="8" y="12" width="24" height="12" rx="1" fill="#16aba9"/><path d="M14 34h12" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>',
  wifi:'<path d="M5 18c9-9 21-9 30 0M10 24c6-6 14-6 20 0M15 30c3-3 7-3 10 0" stroke="var(--sea)" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="20" cy="35" r="3" fill="var(--sunk)"/>',
  bal:'<path d="M4 20h32" stroke="var(--sea)" stroke-width="3"/><path d="M8 20v14M14 20v14M20 20v14M26 20v14M32 20v14M4 34h32" stroke="var(--sea)" stroke-width="2.5"/><circle cx="28" cy="9" r="5" fill="var(--sun)"/>',
  door:'<rect x="10" y="4" width="20" height="32" rx="2" fill="var(--sea)"/><circle cx="25" cy="21" r="2" fill="var(--sun)"/>',
  desk:'<path d="M4 18h32M8 18v16M32 18v16" stroke="var(--sea)" stroke-width="3.5" stroke-linecap="round"/><rect x="13" y="6" width="14" height="10" rx="1.5" fill="var(--sunk)"/>',
- park:'<rect x="5" y="5" width="30" height="30" rx="7" fill="var(--sun)"/><path d="M15 29V11h7a5 5 0 010 10h-7" stroke="#1b1405" stroke-width="3.5" fill="none"/>',
+ park:'<rect x="5" y="5" width="30" height="30" rx="7" fill="var(--btn)"/><path d="M15 29V11h7a5 5 0 010 10h-7" stroke="#fff" stroke-width="3.5" fill="none"/>',
  bath:'<path d="M4 20h32v4a10 10 0 01-10 10H14A10 10 0 014 24z" fill="var(--sea)"/><path d="M10 20V9a4 4 0 018 0" stroke="var(--ink)" stroke-width="3" fill="none"/>'
 };
 const amen=[['ac','Air conditioning in 8 rooms'],['tv','TV'],['wifi','Wi-Fi'],['bal','Balcony or terrace'],['park','Free parking']];
 $('amen').innerHTML=amen.map(([i,t])=>`<li><svg viewBox="0 0 40 40" aria-hidden="true">${ic[i]}</svg>${t}</li>`).join('');
 
 const art={
- reef:'<rect width="200" height="120" fill="#2a8fa6"/><path d="M0 92c40-8 80 8 120 0s60-8 80 0v28H0z" fill="#e9d29a"/><path d="M30 92c0-20 10-30 6-44M38 70c8-6 14-6 18 2M120 92c0-16 6-26 2-36M120 70c-8-4-14-2-16 4" stroke="#f08a6a" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M150 50l14-8v16z M140 50c4-8 18-8 24 0-6 8-20 8-24 0z" fill="#f4a51c"/><circle cx="146" cy="49" r="1.6" fill="#10262b"/><path d="M70 36l10-6v12z M62 36c3-6 14-6 18 0-4 6-15 6-18 0z" fill="#fff1bd"/>',
- rock:'<rect width="200" height="120" fill="#f6c05b"/><rect y="62" width="200" height="58" fill="#3aa6b5"/><path d="M0 120V84c20-10 40-8 56 2s26-4 46 6 30 14 40 28z" fill="#5a4b45"/><path d="M110 120c10-20 30-26 50-22s30 10 40 6v16z" fill="#6c5c55"/><path d="M60 78c20-4 40 4 30 10" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/>',
- fort:'<rect width="200" height="120" fill="#f6c05b"/><rect y="70" width="200" height="50" fill="#3aa6b5"/><path d="M30 72c30-8 110-8 140 0z" fill="#3f6b3a"/><path d="M44 72V44h12v-8h12v8h26v-8h14v8h26v-8h12v8h10v28z" fill="#a9825a"/><path d="M94 72V60a6 6 0 0112 0v12z" fill="#5a3f28"/>',
- island:'<rect width="200" height="120" fill="#fde3a0"/><rect y="64" width="200" height="56" fill="#3aa6b5"/><ellipse cx="110" cy="70" rx="56" ry="10" fill="#f1d49a"/><path d="M108 70c0-14 4-26 10-34" stroke="#6b4a2c" stroke-width="4" fill="none"/><path d="M118 36c-12-6-24-4-32 4 12-2 22-2 32-4zM118 36c6-12 18-16 28-14-10 4-18 8-28 14zM118 36c10-2 20 2 26 10-10-4-18-6-26-10z" fill="#2c6a35"/><path d="M30 92l20-4-4 8h-14z" fill="#b8562a"/>',
- temple:'<rect width="200" height="120" fill="#f6c05b"/><path d="M0 100h200v20H0z" fill="#4e8a3e"/><path d="M70 100V66h60v34z" fill="#fbecd0"/><path d="M84 66l16-34 16 34z" fill="#c8650e"/><path d="M100 32v-8" stroke="#b8562a" stroke-width="3"/><path d="M100 24l10 4-10 4z" fill="#b8562a"/><path d="M92 100V84a8 8 0 0116 0v16z" fill="#7b4a26"/>'
+ reef:'<rect width="200" height="120" fill="#0f6e6c"/><path d="M0 92c40-8 80 8 120 0s60-8 80 0v28H0z" fill="#e8e2cf"/><path d="M30 92c0-20 10-30 6-44M38 70c8-6 14-6 18 2M120 92c0-16 6-26 2-36M120 70c-8-4-14-2-16 4" stroke="#f08a6a" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M150 50l14-8v16z M140 50c4-8 18-8 24 0-6 8-20 8-24 0z" fill="#f55d5d"/><circle cx="146" cy="49" r="1.6" fill="#10262b"/><path d="M70 36l10-6v12z M62 36c3-6 14-6 18 0-4 6-15 6-18 0z" fill="#fff1bd"/>',
+ rock:'<rect width="200" height="120" fill="#cfe6e5"/><rect y="62" width="200" height="58" fill="#2f8f8d"/><path d="M0 120V84c20-10 40-8 56 2s26-4 46 6 30 14 40 28z" fill="#5a4b45"/><path d="M110 120c10-20 30-26 50-22s30 10 40 6v16z" fill="#6c5c55"/><path d="M60 78c20-4 40 4 30 10" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/>',
+ fort:'<rect width="200" height="120" fill="#cfe6e5"/><rect y="70" width="200" height="50" fill="#2f8f8d"/><path d="M30 72c30-8 110-8 140 0z" fill="#3f6b3a"/><path d="M44 72V44h12v-8h12v8h26v-8h14v8h26v-8h12v8h10v28z" fill="#a9825a"/><path d="M94 72V60a6 6 0 0112 0v12z" fill="#5a3f28"/>',
+ island:'<rect width="200" height="120" fill="#e6efef"/><rect y="64" width="200" height="56" fill="#2f8f8d"/><ellipse cx="110" cy="70" rx="56" ry="10" fill="#e8e2cf"/><path d="M108 70c0-14 4-26 10-34" stroke="#6b4a2c" stroke-width="4" fill="none"/><path d="M118 36c-12-6-24-4-32 4 12-2 22-2 32-4zM118 36c6-12 18-16 28-14-10 4-18 8-28 14zM118 36c10-2 20 2 26 10-10-4-18-6-26-10z" fill="#2c6a35"/><path d="M30 92l20-4-4 8h-14z" fill="#b8562a"/>',
+ temple:'<rect width="200" height="120" fill="#cfe6e5"/><path d="M0 100h200v20H0z" fill="#4e8a3e"/><path d="M70 100V66h60v34z" fill="#fbecd0"/><path d="M84 66l16-34 16 34z" fill="#c8650e"/><path d="M100 32v-8" stroke="#b8562a" stroke-width="3"/><path d="M100 24l10 4-10 4z" fill="#b8562a"/><path d="M92 100V84a8 8 0 0116 0v16z" fill="#7b4a26"/>'
 };
 const places=[['reef','Malvan Marine Sanctuary',0.09,'Coral reef and sea life, known for snorkelling'],['rock','Rock Garden',1.4,'Seafront rocks and gardens, good at sunset'],['fort','Sindhudurg Fort',1.7,'Sea fort built by Chhatrapati Shivaji Maharaj in the 17th century'],['island','Tsunami Island',2.2,'Sandbank in the bay, reached by boat'],['temple','Rameshwar Temple',6.8,'Old temple, a short drive away']];
 const max=Math.max(...places.map(p=>p[2]));
