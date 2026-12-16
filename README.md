@@ -16,17 +16,24 @@ Both are published as Claude pages (claude.ai artifacts):
 
 The owner app keeps rooms and bookings in the artifact's shared database (`claude.use("db")`, collections `rooms` and `bookings`). Only people the owner shares it with as Contributor or above can read or change bookings. Opened outside claude.ai, the app shows a notice instead of data.
 
-## Rooms tonight board
+## Check availability and book
 
-The website's "Rooms tonight" section shows the 11 rooms as squares: white is available, dark is booked. Its data is the one line of JSON between `<!-- AVAILABILITY:START -->` and `<!-- AVAILABILITY:END -->` in `index.html`:
+The website's booking section has From and Till dates (up to 90 days ahead) and the 11 rooms as squares, worked out for those dates:
+- white: available for every night
+- light gold: partly free, with the nights it is free (e.g. "Free 17–18 Dec")
+- dark: booked for every night
+
+Guests tap rooms to pick them (several for a group), add name, phone and guests, and press Send on WhatsApp, which opens WhatsApp to +91 94225 84768 with the request filled in. It's a request; the owners confirm it.
+
+The booked dates come from the one line of JSON between `<!-- AVAILABILITY:START -->` and `<!-- AVAILABILITY:END -->` in `index.html`:
 
 ```json
 {"updated":"YYYY-MM-DDTHH:MM+05:30","rooms":[["1 double bed, AC",[["2026-12-20","2026-12-22"]]], ...]}
 ```
 
-- `rooms` lists the owner app's rooms in calendar order: each room's `web` name and its booked stays for the next 60 days as `[checkIn, checkOut]` pairs. A stay counts when its status is `confirmed` or `checked-in`. Enquiries and cancelled bookings don't.
-- The page works out tonight's date in India time and marks a room booked when `checkIn <= tonight < checkOut`, so the board stays right overnight between updates.
-- If `updated` is more than 36 hours old, the board shows every room as available and asks guests to call or WhatsApp.
+- `rooms` lists the owner app's rooms in calendar order: each room's `web` name and its booked stays for the next 90 days as `[checkIn, checkOut]` pairs. A stay counts when its status is `confirmed` or `checked-in`. Enquiries and cancelled bookings don't.
+- A night is booked when `checkIn <= night < checkOut`. Dates are worked out in India time.
+- If `updated` is more than 36 hours old, every room shows as available and the page says room status isn't up to date.
 
 A scheduled task ("Sun Park: update Rooms tonight board") rewrites that line on the live page from the owner app's database every 4 hours. Only room names and dates go onto the website, never guest names or phone numbers. The copy of `index.html` in this repo isn't updated by the task.
 

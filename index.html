@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sun Park Home Stay</title>
-<meta name="claude:search" content="Website for Sun Park Home Stay, an 11-room homestay in Malvan on the Konkan coast: illustrated hero of the sea, Sindhudurg Fort and coconut palms, rooms with 1 to 5 beds and extra-bed prices, a board of the 11 rooms showing which are free or booked tonight, nearby sights with distances, how to get there, and links to book on Agoda or send an enquiry. Sea blue, palm green and sun gold, like a holiday rental homepage.">
+<meta name="claude:search" content="Website for Sun Park Home Stay, an 11-room homestay in Malvan on the Konkan coast: illustrated hero of the sea, Sindhudurg Fort and coconut palms, rooms with 1 to 5 beds and extra-bed prices, an availability checker where guests pick dates and see which of the 11 rooms are free, partly free or booked, then send a WhatsApp booking request, nearby sights with distances, how to get there, and links to book on Agoda or send an enquiry. Sea blue, palm green and sun gold, like a holiday rental homepage.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -73,22 +73,36 @@ header .btn{padding:10px 18px;min-height:44px}
 .amen li{display:flex;gap:12px;align-items:center;font-weight:600}
 .amen svg{width:40px;height:40px;flex:none}
 
-.avail{padding-top:0}
-.ahead{max-width:820px;display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.bk2{background:var(--panel)}
+.dates{display:flex;gap:14px;align-items:end;flex-wrap:wrap;margin:22px 0 18px}
+.dates label{width:200px;max-width:calc(50% - 7px)}
+.dates input{background:var(--bg)}
+.nights{margin:0;font-weight:700;font-size:17px;flex-basis:100%}
+@media(min-width:620px){.nights{flex-basis:auto;padding-bottom:10px}}
+.ahead{max-width:820px;display:flex;justify-content:space-between;align-items:end;gap:10px 16px;flex-wrap:wrap;margin-bottom:14px}
 .ahead .lead{margin:0}
-.akey{display:flex;gap:18px;font-size:14.5px;color:var(--soft)}
+.akey{display:flex;gap:6px 16px;font-size:14.5px;color:var(--soft);flex-wrap:wrap}
 .akey span{display:flex;align-items:center;gap:8px}
 .sq{display:inline-block;width:18px;height:18px;border-radius:5px;background:#fff;border:2px solid #b9c7c4}
+.sq.pt{background:#fbe3a6;border-color:#e2b54a}
 .sq.bk{background:#123f4a;border-color:#123f4a}
-.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-bottom:12px}
+.sq.sel{background:#fff;border-color:#e0890b;box-shadow:inset 0 0 0 2px #e0890b}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-bottom:12px}
 @media(min-width:760px){.board{grid-template-columns:repeat(6,minmax(0,1fr));max-width:820px}}
-:root[data-theme=dark] .board div.bk{border-color:#3d7f8f}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .board div.bk{border-color:#3d7f8f}}
-.board div{aspect-ratio:1;border-radius:12px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;background:#fff;color:#10262b;border:2px solid #d7e0de}
-.board div.bk{background:#123f4a;color:#e6f0ee;border-color:#123f4a}
+.board button{min-height:124px;border-radius:12px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:6px;text-align:left;font:inherit;cursor:pointer;background:#fff;color:#10262b;border:2px solid #d7e0de}
+.board button.pt{background:#fbe3a6;border-color:#e2b54a}
+.board button.bk{background:#123f4a;color:#e6f0ee;border-color:#123f4a;cursor:not-allowed}
+:root[data-theme=dark] .board button.bk{border-color:#3d7f8f}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .board button.bk{border-color:#3d7f8f}}
+.board button[aria-pressed=true]{border-color:#e0890b;box-shadow:inset 0 0 0 2px #e0890b}
 .board b{font-size:22px;line-height:1}
 .board span{font-size:13px;line-height:1.25}
-.board em{font-style:normal;font-size:13px;font-weight:700}
+.board em{font-style:normal;font-size:13px;font-weight:700;line-height:1.25}
+.pick{margin:0;font-weight:600;color:var(--ink)}
+.bk2 form{background:var(--bg)}
+.bk2 .cards a{background:var(--sea);color:#fff8e6;border:0}
+.bk2 .cards a:hover{background:#0b4a5a}
+.bk2 .cards span{color:#d6e6e8}
 .near{background:var(--panel)}
 .places{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:26px}
 @media(max-width:1000px){.places{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -110,8 +124,6 @@ header .btn{padding:10px 18px;min-height:44px}
 .policy li{border-left:4px solid var(--sun);padding:4px 0 4px 14px;color:var(--soft)}
 .policy b{color:var(--ink)}
 
-.book{background:var(--sea);color:#fff8e6}
-.book .lead,.book .note{color:#d6e6e8}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0 10px}
 @media(max-width:620px){.cards{grid-template-columns:minmax(0,1fr)}}
 .cards a{display:flex;flex-direction:column;gap:6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:18px 20px;text-decoration:none}
@@ -123,10 +135,7 @@ form .full{grid-column:1/-1}
 @media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
 label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--soft)}
 input,select,textarea{font:16px Outfit,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px;width:100%}
-.ok{display:none;margin-top:12px;background:var(--panel);border-radius:12px;padding:14px;border:2px solid var(--sun)}
-.ok pre{white-space:pre-wrap;font:15px/1.5 Outfit,sans-serif;margin:8px 0 12px}
 #contactLine{font-size:19px;font-weight:600}#contactLine:empty{display:none}
-.ok .btn.ghost{color:var(--ink)}
 
 footer{background:#081419;color:#c9d6d6;padding:32px max(5vw,16px)}
 footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
@@ -144,7 +153,7 @@ footer a{color:#fff8e6}
       <svg width="32" height="32" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="18" r="9" fill="#f4a51c"/><g stroke="#f4a51c" stroke-width="2.4" stroke-linecap="round"><path d="M17 2v4M5 8l3 3M29 8l-3 3M1 20h4M29 20h4"/></g><path d="M1 25c5-3 10-3 16 0s11 3 16 0v9H1z" fill="#5cc6cf"/></svg>
       Sun Park Home Stay
     </a>
-    <nav aria-label="Main"><a href="#rooms">Rooms</a><a href="#tonight">Tonight</a><a href="#nearby">Nearby</a><a href="#getting-here">Getting here</a><a href="#good-to-know">Good to know</a></nav>
+    <nav aria-label="Main"><a href="#rooms">Rooms</a><a href="#nearby">Nearby</a><a href="#getting-here">Getting here</a><a href="#good-to-know">Good to know</a></nav>
     <a class="btn" href="#book">Book</a>
   </div>
 </header>
@@ -220,19 +229,6 @@ footer a{color:#fff8e6}
   </div>
 </section>
 
-<section class="band avail" id="tonight" aria-labelledby="tonightTitle">
-  <div class="wrap">
-    <div class="ahead">
-      <div>
-        <h2 id="tonightTitle">Rooms tonight</h2>
-        <p class="lead" id="availSum"></p>
-      </div>
-      <div class="akey"><span><i class="sq"></i>Available</span><span><i class="sq bk"></i>Booked</span></div>
-    </div>
-    <div class="board" id="board"></div>
-    <p class="note" id="availNote"></p>
-  </div>
-</section>
 <!-- AVAILABILITY:START -->
 <script type="application/json" id="availData">{"updated":"2026-12-16T16:45+05:30","rooms":[["1 double bed, AC",[]],["1 double bed, AC",[]],["1 double bed, AC",[]],["1 double bed, AC",[]],["1 double bed, non-AC",[]],["1 double bed, non-AC",[]],["1 double bed, non-AC",[]],["5 beds, AC",[]],["4 beds, AC",[]],["4 beds, AC",[]],["3 beds, AC",[]]]}</script>
 <!-- AVAILABILITY:END -->
@@ -277,33 +273,39 @@ footer a{color:#fff8e6}
   </div>
 </section>
 
-<section class="band book" id="book">
-  <div class="wrap two">
-    <div>
-      <h2>Book your stay</h2>
-      <p class="lead">Book online through Agoda, or call or WhatsApp us with your dates and we'll confirm availability and the price.</p>
-      <div class="cards">
-        <a href="https://www.agoda.com/en-in/sun-park-home-stay/hotel/malvan-in.html" target="_blank" rel="noopener"><b>Book on Agoda &#8599;</b><span>Live prices and instant booking</span></a>
-        <a href="https://share.google/POmUbVWlh58rKbFbe" target="_blank" rel="noopener"><b>Find us on Google &#8599;</b><span>Map and directions</span></a>
-      </div>
-      <p id="contactLine"></p>
+<section class="band bk2" id="book" aria-labelledby="bookTitle">
+  <div class="wrap">
+    <h2 id="bookTitle">Check availability and book</h2>
+    <p class="lead">Choose your dates, tap the rooms you want, and send us the request on WhatsApp. We'll confirm your booking and the price.</p>
+    <div class="dates">
+      <label>From<input type="date" id="dFrom" required></label>
+      <label>Till<input type="date" id="dTill" required></label>
+      <p class="nights" id="nights"></p>
     </div>
-    <div>
-      <form id="enq">
+    <div class="ahead">
+      <p class="lead" id="availSum"></p>
+      <div class="akey"><span><i class="sq"></i>Available</span><span><i class="sq pt"></i>Partly free</span><span><i class="sq bk"></i>Booked</span><span><i class="sq sel"></i>Your pick</span></div>
+    </div>
+    <div class="board" id="board" role="group" aria-label="Rooms"></div>
+    <p class="note" id="availNote"></p>
+    <div class="two" style="margin-top:28px">
+      <form id="enq" novalidate>
+        <p class="full pick" id="pick"></p>
         <label>Name<input id="eName" autocomplete="name" required></label>
         <label>Phone<input id="ePhone" type="tel" autocomplete="tel" required></label>
-        <label>Check in<input id="eIn" type="date" required></label>
-        <label>Check out<input id="eOut" type="date" required></label>
         <label>Adults<input id="eAd" type="number" min="1" value="2"></label>
         <label>Children<input id="eCh" type="number" min="0" value="0"></label>
-        <label class="full">Room<select id="eRoom"><option>Any room</option><option>1 double bed, AC</option><option>1 double bed, non-AC</option><option>3 beds, AC</option><option>4 beds, AC</option><option>5 beds, AC</option><option>Several rooms for a group</option></select></label>
-        <label class="full">Message<textarea id="eMsg" rows="3" placeholder="Occasion, arrival time, extra beds..."></textarea></label>
-        <div class="full"><button class="btn" type="submit">Prepare enquiry</button></div>
+        <label class="full">Message<textarea id="eMsg" rows="3" placeholder="Arrival time, extra beds, occasion..."></textarea></label>
+        <div class="full row"><a class="btn" id="wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a><button class="btn ghost" type="button" id="copy">Copy request</button></div>
+        <p class="full note" id="formNote" style="margin:0"></p>
       </form>
-      <div class="ok" id="ok" role="status" style="color:var(--ink)">
-        <b>Your enquiry is ready.</b> Send it to us on WhatsApp, or copy it. It has not been sent yet.
-        <pre id="okText"></pre>
-        <div class="row"><a class="btn" id="wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a><button class="btn ghost" type="button" id="copy">Copy enquiry</button></div>
+      <div>
+        <h3>Prefer to book online?</h3>
+        <div class="cards">
+          <a href="https://www.agoda.com/en-in/sun-park-home-stay/hotel/malvan-in.html" target="_blank" rel="noopener"><b>Book on Agoda &#8599;</b><span>Live prices and instant booking</span></a>
+          <a href="https://share.google/POmUbVWlh58rKbFbe" target="_blank" rel="noopener"><b>Find us on Google &#8599;</b><span>Map and directions</span></a>
+        </div>
+        <p id="contactLine"></p>
       </div>
     </div>
   </div>
@@ -366,36 +368,96 @@ if(CONTACT.email)parts.push(`Email <a href="mailto:${CONTACT.email}">${CONTACT.e
 $('contactLine').innerHTML=parts.join(' · ');
 $('footContact').innerHTML=parts.join('<br>');
 
-const pad=n=>String(n).padStart(2,'0');
-const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
-const t=new Date();$('eIn').min=$('eOut').min=ymd(t);$('yr').textContent=t.getFullYear();
-const nice=s=>new Date(s+'T00:00').toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});
-$('enq').addEventListener('submit',e=>{
-  e.preventDefault();
-  if($('eOut').value<=$('eIn').value){$('eOut').setCustomValidity('Check out must be after check in');$('eOut').reportValidity();return}
-  const n=Math.round((new Date($('eOut').value+'T00:00')-new Date($('eIn').value+'T00:00'))/864e5);
-  const msg=$('eMsg').value.trim();
-  $('okText').textContent=`Hello Sun Park Home Stay,\nI'd like to book a stay.\n\nName: ${$('eName').value}\nPhone: ${$('ePhone').value}\nDates: ${nice($('eIn').value)} to ${nice($('eOut').value)} (${n} night${n>1?'s':''})\nGuests: ${$('eAd').value} adults, ${$('eCh').value} children\nRoom: ${$('eRoom').value}`+(msg?`\nNote: ${msg}`:'');
-  $('wa').href=`https://wa.me/${CONTACT.whatsapp.replace(/\D/g,'')}?text=${encodeURIComponent($('okText').textContent)}`;
-  $('ok').style.display='block';
-});
-$('eOut').addEventListener('input',()=>$('eOut').setCustomValidity(''));
-$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('okText').textContent);$('copy').textContent='Copied'}catch{$('copy').textContent='Select the text above to copy'}});
+$('yr').textContent=new Date().getFullYear();
 }
 
 {
-let a=null;try{a=JSON.parse(document.getElementById('availData').textContent)}catch{}
+const $=id=>document.getElementById(id);
+const WA='919422584768';
+const DAYS=90;
+let a=null;try{a=JSON.parse($('availData').textContent)}catch{}
 const rooms=a&&Array.isArray(a.rooms)?a.rooms:[];
-const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata'}).format(new Date());
-const isBooked=r=>Array.isArray(r[1])&&r[1].some(x=>Array.isArray(x)&&x[0]<=today&&today<x[1]);
 const up=a&&a.updated?new Date(a.updated):null;
-const fresh=up&&!isNaN(up)&&(Date.now()-up)<36*3600e3;
+const fresh=!!up&&!isNaN(up)&&(Date.now()-up)<36*3600e3;
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.getElementById('board').innerHTML=rooms.map((r,i)=>{const bk=fresh&&isBooked(r);return `<div class="${bk?'bk':''}" aria-label="Room ${i+1}, ${esc(r[0])}, ${bk?'booked':'available'}"><b>${i+1}</b><span>${esc(r[0])}</span><em>${bk?'Booked':'Available'}</em></div>`}).join('');
-const free=rooms.filter(r=>!(fresh&&isBooked(r))).length;
-const when=up&&!isNaN(up)?up.toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'';
-if(fresh){document.getElementById('availSum').textContent=`${free} of ${rooms.length} rooms available tonight`;document.getElementById('availNote').textContent=`Bookings last checked ${when}. Call or WhatsApp to confirm before you travel.`}
-else{document.getElementById('availSum').textContent='Call or WhatsApp us for tonight\'s availability';document.getElementById('availNote').textContent=when?`Room status was last updated ${when}.`:''}
+const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata'}).format(new Date());
+const utc=d=>{const [y,m,x]=d.split('-').map(Number);return Date.UTC(y,m-1,x)};
+const add=(d,n)=>new Date(utc(d)+n*864e5).toISOString().slice(0,10);
+const nightsOf=(f,t)=>Math.round((utc(t)-utc(f))/864e5);
+const fmt=(d,o={day:'numeric',month:'short',year:'numeric'})=>new Date(utc(d)).toLocaleDateString('en-IN',{...o,timeZone:'UTC'});
+const dm=d=>fmt(d,{day:'numeric',month:'short'});
+const cap=l=>{const m=/^(\d+) beds/.exec(l);return m?+m[1]:2};
+const LAST=add(today,DAYS);
+const picked=new Set();
+let from=today,till=add(today,1);
+
+$('dFrom').min=today;$('dFrom').max=add(LAST,-1);$('dFrom').value=from;
+$('dTill').min=add(from,1);$('dTill').max=LAST;$('dTill').value=till;
+
+/* Nights of the stay, each night named by its date. */
+const nightsList=()=>{const out=[];for(let d=from;d<till;d=add(d,1))out.push(d);return out};
+const takenOn=(r,d)=>fresh&&Array.isArray(r[1])&&r[1].some(x=>Array.isArray(x)&&x[0]<=d&&d<x[1]);
+/* Free nights grouped into runs, written like "20–21 Dec" or "20 Dec". */
+const runs=ds=>{const out=[];for(const d of ds){const l=out[out.length-1];if(l&&add(l[1],1)===d)l[1]=d;else out.push([d,d])}
+  return out.map(([s,e])=>s===e?dm(s):(s.slice(0,7)===e.slice(0,7)?`${+s.slice(8)}–${dm(e)}`:`${dm(s)}–${dm(e)}`)).join(', ')};
+const state=r=>{const ns=nightsList(),free=ns.filter(d=>!takenOn(r,d));return {kind:free.length===ns.length?'free':free.length?'part':'booked',free}};
+
+function render(){
+  const n=nightsOf(from,till);
+  $('nights').textContent=`${dm(from)} to ${dm(till)} · ${n} night${n>1?'s':''}`;
+  const st=rooms.map(state);
+  for(const i of [...picked])if(st[i].kind==='booked')picked.delete(i);
+  $('board').innerHTML=rooms.map((r,i)=>{const s=st[i],sel=picked.has(i);
+    const txt=s.kind==='booked'?'Booked':s.kind==='part'?`Free ${runs(s.free)}`:'Available';
+    const cls=s.kind==='booked'?'bk':s.kind==='part'?'pt':'';
+    return `<button type="button" data-i="${i}" class="${cls}" ${s.kind==='booked'?'aria-disabled="true"':`aria-pressed="${sel}"`} aria-label="Room ${i+1}, ${esc(r[0])}, ${esc(txt)}${sel?', picked':''}"><b>${i+1}</b><span>${esc(r[0])}</span><em>${sel?'Picked ✓ · ':''}${esc(txt)}</em></button>`}).join('');
+  const c={free:0,part:0,booked:0};st.forEach(s=>c[s.kind]++);
+  const when=up&&!isNaN(up)?up.toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'';
+  if(fresh){$('availSum').textContent=`${c.free} free`+(c.part?`, ${c.part} partly free`:'')+(c.booked?`, ${c.booked} booked`:'')+' for your dates';$('availNote').textContent=`Partly free rooms list the nights they are free. Bookings last checked ${when}. We confirm every request by phone or WhatsApp.`}
+  else{$('availSum').textContent='Pick the rooms you would like and we will check they are free';$('availNote').textContent='Room status is not up to date right now. We confirm every request by phone or WhatsApp.'}
+  summary(st);
+}
+function summary(st=rooms.map(state)){
+  const list=[...picked].sort((x,y)=>x-y);
+  const g=(+$('eAd').value||0)+(+$('eCh').value||0);
+  const n=nightsOf(from,till);
+  const part=list.filter(i=>st[i].kind==='part');
+  if(!list.length)$('pick').textContent='No rooms picked yet. Tap rooms above, or send the request and we will suggest rooms.';
+  else{
+    const c=list.reduce((s,i)=>s+cap(rooms[i][0]),0);
+    $('pick').textContent=`Room${list.length>1?'s':''} ${list.map(i=>i+1).join(', ')} · sleeps ${c}, or ${c+list.length} with extra beds`
+      +part.map(i=>` · room ${i+1} is free ${runs(st[i].free)} only`).join('')
+      +(g>c+list.length?` · too small for ${g} guests, pick another room`:'');
+  }
+  const msg=$('eMsg').value.trim();
+  const roomsTxt=list.length?list.map(i=>`${i+1} (${rooms[i][0]})`+(st[i].kind==='part'?`, free ${runs(st[i].free)} only`:'')).join('; '):'please suggest';
+  const text=`Hello Sun Park Home Stay,\nI'd like to book.\n\nDates: ${fmt(from)} to ${fmt(till)} (${n} night${n>1?'s':''})\nRooms: ${roomsTxt}\nGuests: ${$('eAd').value||0} adults, ${$('eCh').value||0} children\nName: ${$('eName').value.trim()}\nPhone: ${$('ePhone').value.trim()}`+(msg?`\nNote: ${msg}`:'');
+  $('wa').href=`https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
+  $('wa').dataset.text=text;
+}
+$('board').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-i]');if(!b||b.classList.contains('bk'))return;
+  const i=+b.dataset.i;picked.has(i)?picked.delete(i):picked.add(i);
+  render();$('board').querySelector(`[data-i="${i}"]`)?.focus();
+});
+$('dFrom').addEventListener('change',()=>{
+  let f=$('dFrom').value;if(!f)return;
+  if(f<today)f=today;if(f>=LAST)f=add(LAST,-1);from=f;$('dFrom').value=f;
+  $('dTill').min=add(from,1);if(till<=from){till=add(from,1);$('dTill').value=till}
+  render();
+});
+$('dTill').addEventListener('change',()=>{
+  let t=$('dTill').value;if(!t)return;
+  if(t<=from)t=add(from,1);if(t>LAST)t=LAST;till=t;$('dTill').value=t;render();
+});
+$('enq').addEventListener('input',()=>summary());
+$('enq').addEventListener('submit',e=>e.preventDefault());
+$('wa').addEventListener('click',e=>{
+  for(const id of ['eName','ePhone'])if(!$(id).value.trim()){e.preventDefault();$('formNote').textContent='Please add your name and phone number first.';$(id).focus();return}
+  $('formNote').textContent='WhatsApp opens with your request filled in. Press send there to reach us.';
+});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('wa').dataset.text);$('copy').textContent='Copied'}catch{$('formNote').textContent=$('wa').dataset.text}});
+render();
 }
 </script>
 </body>
