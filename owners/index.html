@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunpark reservations</title>
+<meta name="claude:search" content="A reservation calendar for a small resort's owners: a timeline of rooms by day with each stay drawn as a coloured bar, today's arrivals and departures, a searchable bookings list and a form for guest details, booking status and source. Shared live between the owners, like a hotel front-desk or property management system.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf8f0,#0f1f18);--card:light-dark(#ffffff,#16291f);--ink:light-dark(#13261d,#eef0e6);--soft:light-dark(#56685e,#a9b8ad);
+--line:light-dark(#e6dfcd,#284235);--green:#1d4b36;--sun:#f4a51c;--weekend:light-dark(#f6efdd,#132a20);--today:light-dark(#fff1c9,#3a3216);
+--enq:light-dark(#fde7b0,#5a4614);--enqk:light-dark(#6b4a00,#ffe3a0);
+--con:light-dark(#2f7d4f,#3f9a63);--in:light-dark(#1f5fae,#3a7fd0);--out:light-dark(#8a9690,#56645c);--can:light-dark(#f1d6d0,#4a2a26)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:0 16px;font-weight:600;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+button:hover{background:var(--weekend)}
+button.pri{background:var(--sun);color:#1b1405;box-shadow:none}
+button.pri:hover{background:#ffb93e}
+button.danger{color:#b3261e}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+input,select,textarea{font-size:16px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-height:44px;width:100%}
+label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--soft)}
+.muted{color:var(--soft)}
+.small{font-size:14px}
+
+header.top{background:var(--green);color:#fff8e6;padding:8px max(3vw,16px)}
+claude-header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;--claude-color:#fff8e6}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;margin-right:auto}
+.tabs{display:flex;gap:4px}
+.tabs button{background:transparent;color:#fff8e6;box-shadow:none}
+.tabs button[aria-pressed=true]{background:rgba(255,255,255,.16)}
+.tabs button:hover{background:rgba(255,255,255,.1)}
+
+main{padding:16px max(3vw,16px) 40px;max-width:1500px;margin:0 auto}
+.status{display:none;margin-bottom:12px;padding:10px 14px;border-radius:10px;background:var(--enq);color:var(--enqk)}
+
+.today{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.today div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.today b{display:block;font-size:30px;line-height:1.1}
+.today small{display:block;color:var(--soft);font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:700px){.today{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.bar h2{font-size:22px;margin-right:auto}
+.bar select{width:auto}
+
+.cal{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.grid{display:grid;position:relative;min-width:max-content}
+.grid>div{border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+.rh{position:sticky;left:0;z-index:3;background:var(--card);padding:8px 12px;display:flex;flex-direction:column;justify-content:center;width:150px}
+.rh b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rh span{font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dh{text-align:center;font-size:13px;padding:6px 0;color:var(--soft);line-height:1.2}
+.dh b{display:block;font-size:17px;color:var(--ink)}
+.cell{background:transparent;border-radius:0;min-height:52px;padding:0;box-shadow:none;border-bottom:1px solid var(--line)!important;border-right:1px solid var(--line)!important}
+.cell:hover{background:var(--today)}
+.we{background:var(--weekend)}
+.td{background:var(--today)}
+.bk{z-index:2;margin:6px 2px;border-radius:8px;padding:0 8px;min-height:0;height:40px;text-align:left;font-size:14px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 1px 2px rgba(0,0,0,.2);border:0!important;display:flex;align-items:center}
+.bk.enquiry{background:var(--enq);color:var(--enqk);border:2px dashed #c99a2e!important}
+.bk.confirmed{background:var(--con)}
+.bk.checked-in{background:var(--in)}
+.bk.checked-out{background:var(--out)}
+.bk.clipL{border-top-left-radius:0;border-bottom-left-radius:0;margin-left:0}
+.bk.clipR{border-top-right-radius:0;border-bottom-right-radius:0;margin-right:0}
+.key{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:14px;color:var(--soft)}
+.key i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+
+.list{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1.2fr) auto;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);cursor:pointer;background:transparent;width:100%;text-align:left;border-radius:0;min-height:60px;box-shadow:none;font-weight:400}
+.row:last-child{border-bottom:0}
+.row b{display:block}
+.row small{color:var(--soft);font-size:14px}
+@media(max-width:700px){.row{grid-template-columns:minmax(0,1fr) auto}.row .hide{display:none}}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:600;white-space:nowrap}
+.pill.enquiry{background:var(--enq);color:var(--enqk)}
+.pill.confirmed{background:var(--con);color:#fff}
+.pill.checked-in{background:var(--in);color:#fff}
+.pill.checked-out{background:var(--out);color:#fff}
+.pill.cancelled{background:var(--can);color:inherit;text-decoration:line-through}
+
+.empty{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.empty h2{font-size:clamp(28px,3.5vw,40px);margin-bottom:10px}
+@media(max-width:760px){.empty{grid-template-columns:minmax(0,1fr)}}
+
+dialog{border:0;border-radius:18px;padding:0;width:min(640px,calc(100vw - 24px));max-height:calc(100% - 24px);background:var(--card);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,20,15,.5)}
+dialog form{padding:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+dialog .full{grid-column:1/-1}
+dialog h3{font-size:22px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.acts .left{margin-right:auto}
+.warn{display:none;padding:10px 12px;border-radius:10px;font-size:14.5px}
+.warn.err{display:block;background:var(--can)}
+.warn.soft{display:block;background:var(--enq);color:var(--enqk)}
+.nights{font-size:14px;color:var(--soft);align-self:end;padding-bottom:10px}
+@media(max-width:520px){dialog form{grid-template-columns:minmax(0,1fr)}}
+
+.rooms{display:grid;gap:8px;margin-top:10px}
+.rooms div{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 110px auto;gap:8px;align-items:center}
+@media(max-width:560px){.rooms div{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--green);color:#fff8e6;padding:10px 18px;border-radius:12px;display:none;z-index:50}
+@media (prefers-reduced-motion:no-preference){.bk{transition:filter .15s}.bk:hover{filter:brightness(1.08)}}
+</style>
+</head>
+<body>
+<header class="top">
+  <claude-header>
+    <div class="brand">
+      <svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="19" r="9" fill="#f4a51c"/><g stroke="#f4a51c" stroke-width="2.4" stroke-linecap="round"><path d="M17 3v4M5 9l3 3M29 9l-3 3M2 21h4M28 21h4"/></g><path d="M2 26c6-5 11-5 15-2s9 3 15-2v10H2z" fill="#7fbf6a"/></svg>
+      Sunpark reservations
+    </div>
+    <div class="tabs" role="group" aria-label="View">
+      <button type="button" id="tCal" aria-pressed="true">Calendar</button>
+      <button type="button" id="tList" aria-pressed="false">Bookings</button>
+      <button type="button" id="tRooms" aria-pressed="false">Rooms</button>
+    </div>
+    <button type="button" class="pri" id="newBtn">New booking</button>
+  </claude-header>
+</header>
+
+<main>
+  <div class="status" id="status" role="status"></div>
+
+  <section class="today" id="today" aria-label="Today">
+    <div><small>Arriving today</small><b id="sArr">–</b><small id="sArrN"></small></div>
+    <div><small>Leaving today</small><b id="sDep">–</b><small id="sDepN"></small></div>
+    <div><small>Staying tonight</small><b id="sIn">–</b><small id="sInN"></small></div>
+    <div><small>Rooms free tonight</small><b id="sFree">–</b><small id="sFreeN"></small></div>
+  </section>
+
+  <section id="vCal">
+    <div class="bar">
+      <h2 id="calTitle">Calendar</h2>
+      <button type="button" id="prev" aria-label="Earlier">&#8592;</button>
+      <button type="button" id="todayBtn">Today</button>
+      <button type="button" id="next" aria-label="Later">&#8594;</button>
+      <select id="span" aria-label="Days shown"><option value="7">1 week</option><option value="14" selected>2 weeks</option><option value="31">1 month</option></select>
+    </div>
+    <div id="calBody"></div>
+    <div class="key">
+      <span><i style="background:var(--enq);border:2px dashed #c99a2e"></i>Enquiry (not holding the room)</span>
+      <span><i style="background:var(--con)"></i>Confirmed</span>
+      <span><i style="background:var(--in)"></i>Checked in</span>
+      <span><i style="background:var(--out)"></i>Checked out</span>
+      <span>Click an empty day to add a booking. Cancelled stays are hidden here.</span>
+    </div>
+  </section>
+
+  <section id="vList" hidden>
+    <div class="bar">
+      <h2>Bookings</h2>
+      <input id="q" type="search" placeholder="Search guest, phone or room" aria-label="Search bookings" style="max-width:280px">
+      <select id="fStatus" aria-label="Status"><option value="">All statuses</option><option value="enquiry">Enquiry</option><option value="confirmed">Confirmed</option><option value="checked-in">Checked in</option><option value="checked-out">Checked out</option><option value="cancelled">Cancelled</option></select>
+      <select id="fWhen" aria-label="When"><option value="up">Upcoming and in house</option><option value="past">Past</option><option value="all">All dates</option></select>
+    </div>
+    <div class="list" id="listBody"></div>
+  </section>
+
+  <section id="vRooms" hidden>
+    <div class="bar"><h2>Rooms</h2></div>
+    <p class="muted" style="margin-top:0">Each row is one bookable room or cottage. The order here is the order on the calendar.</p>
+    <div class="rooms" id="roomRows"></div>
+    <form id="addRoom" class="rooms" style="margin-top:16px">
+      <div>
+        <input id="rName" placeholder="Room name, e.g. Cottage 3" aria-label="Room name" required>
+        <input id="rType" placeholder="Type, e.g. Pool-view cottage" aria-label="Room type">
+        <input id="rRate" type="number" min="0" placeholder="Rate ₹" aria-label="Nightly rate">
+        <button type="submit" class="pri">Add room</button>
+      </div>
+    </form>
+  </section>
+</main>
+
+<dialog id="dlg" aria-labelledby="dTitle">
+  <form id="bf" method="dialog">
+    <h3 class="full" id="dTitle">New booking</h3>
+    <label class="full">Guest name<input id="fGuest" required autocomplete="off"></label>
+    <label>Phone<input id="fPhone" type="tel" autocomplete="off"></label>
+    <label>Email<input id="fEmail" type="email" autocomplete="off"></label>
+    <label>Room<select id="fRoom" required></select></label>
+    <label>Status<select id="fStat">
+      <option value="enquiry">Enquiry</option><option value="confirmed" selected>Confirmed</option><option value="checked-in">Checked in</option><option value="checked-out">Checked out</option><option value="cancelled">Cancelled</option>
+    </select></label>
+    <label>Check in<input id="fIn" type="date" required></label>
+    <label>Check out<input id="fOut" type="date" required></label>
+    <label>Adults<input id="fAd" type="number" min="1" value="2"></label>
+    <label>Children<input id="fCh" type="number" min="0" value="0"></label>
+    <label>Source<select id="fSrc"><option>Phone</option><option>WhatsApp</option><option>Walk-in</option><option>Website</option><option>Email</option><option>Booking.com</option><option>MakeMyTrip</option><option>Agent</option><option>Other</option></select></label>
+    <label>ID proof noted<input id="fId" placeholder="e.g. Aadhaar seen at check-in" autocomplete="off"></label>
+    <label class="full">Special requests and notes<textarea id="fNote" rows="3"></textarea></label>
+    <div class="full nights" id="fNights"></div>
+    <div class="full warn" id="fWarn" role="alert"></div>
+    <div class="full acts">
+      <button type="button" class="danger left" id="delBtn" hidden>Delete</button>
+      <button type="button" id="cancelBtn">Close</button>
+      <button type="submit" class="pri" id="saveBtn">Save booking</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d)};
+const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return ymd(d)};
+const diff=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
+const fmt=(s,o={day:'numeric',month:'short'})=>parse(s).toLocaleDateString(undefined,o);
+const today=()=>ymd(new Date());
+const STAT={enquiry:'Enquiry',confirmed:'Confirmed','checked-in':'Checked in','checked-out':'Checked out',cancelled:'Cancelled'};
+const HOLDS=new Set(['confirmed','checked-in','checked-out']);
+
+let db=null,rooms=[],books=[],canWrite=true,loaded={r:false,b:false};
+let start=addDays(today(),-1),span=14,view='cal',editing=null;
+
+const toast=t=>{const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2600)};
+const status=t=>{const e=$('status');e.textContent=t||'';e.style.display=t?'block':'none'};
+const roomName=id=>rooms.find(r=>r.id===id)?.name||'Removed room';
+const live=()=>books.filter(b=>b.status!=='cancelled');
+
+/* ---------- views ---------- */
+function setView(v){
+  view=v;
+  for(const [k,t,s] of [['cal','tCal','vCal'],['list','tList','vList'],['rooms','tRooms','vRooms']]){$(t).setAttribute('aria-pressed',k===v);$(s).hidden=k!==v}
+  render();
+}
+$('tCal').onclick=()=>setView('cal');
+$('tList').onclick=()=>setView('list');
+$('tRooms').onclick=()=>setView('rooms');
+
+function render(){renderToday();if(view==='cal')renderCal();if(view==='list')renderList();if(view==='rooms')renderRooms()}
+
+function renderToday(){
+  const t=today();
+  const arr=live().filter(b=>b.checkIn===t&&b.status!=='enquiry');
+  const dep=live().filter(b=>b.checkOut===t&&b.status!=='enquiry');
+  const inn=live().filter(b=>HOLDS.has(b.status)&&b.checkIn<=t&&b.checkOut>t);
+  const busy=new Set(inn.map(b=>b.roomId));
+  const free=rooms.filter(r=>!busy.has(r.id));
+  const names=a=>a.map(b=>b.guest).join(', ');
+  $('sArr').textContent=arr.length;$('sArrN').textContent=names(arr)||'No arrivals';
+  $('sDep').textContent=dep.length;$('sDepN').textContent=names(dep)||'No departures';
+  $('sIn').textContent=inn.length;$('sInN').textContent=inn.length?`${inn.reduce((a,b)=>a+(+b.adults||0)+(+b.children||0),0)} guests`:'Nobody in house';
+  $('sFree').textContent=rooms.length?free.length:'–';$('sFreeN').textContent=rooms.length?(free.map(r=>r.name).join(', ')||'Full tonight'):'Add rooms first';
+}
+
+function emptyState(){
+  return `<div class="empty">
+    <div><h2>Set up your rooms to start the calendar</h2>
+    <p class="muted">Add each room or cottage once. Every booking is then drawn on the calendar against its room, and the app stops two confirmed bookings landing on the same room and night.</p>
+    <button type="button" class="pri" id="goRooms">Add rooms</button></div>
+    <svg viewBox="0 0 360 200" aria-hidden="true"><rect width="360" height="200" rx="14" fill="var(--weekend)"/>
+    ${[0,1,2,3].map(i=>`<rect x="16" y="${22+i*42}" width="80" height="30" rx="6" fill="var(--line)"/>`).join('')}
+    <rect x="120" y="22" width="120" height="30" rx="8" fill="var(--con)"/><rect x="180" y="64" width="150" height="30" rx="8" fill="var(--in)"/>
+    <rect x="130" y="106" width="90" height="30" rx="8" fill="var(--enq)" stroke="#c99a2e" stroke-dasharray="5 4" stroke-width="2"/><rect x="240" y="148" width="100" height="30" rx="8" fill="var(--con)"/></svg>
+  </div>`;
+}
+
+function renderCal(){
+  const end=addDays(start,span-1);
+  $('calTitle').textContent=`${fmt(start)} – ${fmt(end,{day:'numeric',month:'short',year:'numeric'})}`;
+  const body=$('calBody');
+  if(!loaded.r){body.innerHTML='<p class="muted">Loading rooms…</p>';return}
+  if(!rooms.length){body.innerHTML=emptyState();$('goRooms').onclick=()=>setView('rooms');return}
+  const days=[...Array(span)].map((_,i)=>addDays(start,i));
+  const t=today(),cw=span>20?46:span>10?64:110;
+  const cls=d=>{const w=parse(d).getDay();return (d===t?' td':'')+(w===0||w===6?' we':'')};
+  let h=`<div class="grid" style="grid-template-columns:150px repeat(${span},${cw}px)">`;
+  h+=`<div class="rh" style="grid-row:1;grid-column:1"><span>Room</span></div>`;
+  days.forEach((d,i)=>{const x=parse(d);h+=`<div class="dh${cls(d)}" style="grid-row:1;grid-column:${i+2}">${x.toLocaleDateString(undefined,{weekday:'short'})}<b>${x.getDate()}</b></div>`});
+  rooms.forEach((r,ri)=>{
+    const row=ri+2;
+    h+=`<div class="rh" style="grid-row:${row};grid-column:1"><b>${esc(r.name)}</b><span>${esc(r.type||'')}</span></div>`;
+    days.forEach((d,i)=>h+=`<button type="button" class="cell${cls(d)}" style="grid-row:${row};grid-column:${i+2}" data-room="${esc(r.id)}" data-day="${d}" aria-label="New booking, ${esc(r.name)}, ${fmt(d)}"></button>`);
+    live().filter(b=>b.roomId===r.id&&b.checkIn<=end&&b.checkOut>start).forEach(b=>{
+      const s=Math.max(0,diff(start,b.checkIn)),e=Math.min(span,diff(start,b.checkOut));
+      if(e<=s)return;
+      const st=STAT[b.status]?b.status:'confirmed';
+      const c=`bk ${st}${b.checkIn<start?' clipL':''}${b.checkOut>addDays(end,1)?' clipR':''}`;
+      h+=`<button type="button" class="${c}" style="grid-row:${row};grid-column:${s+2}/${e+2}" data-id="${esc(b.id)}" title="${esc(b.guest)} · ${STAT[st]} · ${fmt(b.checkIn)} to ${fmt(b.checkOut)}">${esc(b.guest)}</button>`;
+    });
+  });
+  body.innerHTML=`<div class="cal">${h}</div></div>`;
+}
+$('calBody').addEventListener('click',e=>{
+  const b=e.target.closest('[data-id]');if(b){openBooking(books.find(x=>x.id===b.dataset.id));return}
+  const c=e.target.closest('.cell');if(c)openBooking(null,{roomId:c.dataset.room,checkIn:c.dataset.day});
+});
+$('prev').onclick=()=>{start=addDays(start,-Math.max(7,Math.floor(span/2)));renderCal()};
+$('next').onclick=()=>{start=addDays(start,Math.max(7,Math.floor(span/2)));renderCal()};
+$('todayBtn').onclick=()=>{start=addDays(today(),-1);renderCal()};
+$('span').onchange=e=>{span=+e.target.value;renderCal()};
+
+function renderList(){
+  const q=$('q').value.trim().toLowerCase(),fs=$('fStatus').value,w=$('fWhen').value,t=today();
+  let a=books.filter(b=>(!fs||b.status===fs)&&(w==='all'||(w==='up'?b.checkOut>=t:b.checkOut<t)));
+  if(q)a=a.filter(b=>[b.guest,b.phone,b.email,roomName(b.roomId),b.source,b.notes].join(' ').toLowerCase().includes(q));
+  a.sort((x,y)=>w==='past'?(y.checkIn>x.checkIn?1:-1):(x.checkIn>y.checkIn?1:x.checkIn<y.checkIn?-1:0));
+  $('listBody').innerHTML=a.length?a.map(b=>{const n=diff(b.checkIn,b.checkOut);const st=STAT[b.status]?b.status:'confirmed';return `<button type="button" class="row" data-id="${esc(b.id)}">
+    <span><b>${esc(b.guest)}</b><small>${esc(b.phone||'No phone')} · ${(+b.adults||0)+(+b.children||0)} guests</small></span>
+    <span class="hide"><b>${esc(roomName(b.roomId))}</b><small>${esc(b.source||'')}</small></span>
+    <span class="hide"><b>${fmt(b.checkIn)} – ${fmt(b.checkOut)}</b><small>${n} night${n===1?'':'s'}</small></span>
+    <span class="pill ${st}">${STAT[st]}</span></button>`}).join(''):`<p class="muted" style="padding:16px;margin:0">${books.length?'No bookings match.':(loaded.b?'No bookings yet. Use New booking, or click a day on the calendar.':'Loading bookings…')}</p>`;
+}
+$('listBody').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)openBooking(books.find(x=>x.id===b.dataset.id))});
+for(const id of ['q','fStatus','fWhen'])$(id).addEventListener('input',renderList);
+
+function renderRooms(){
+  const box=$('roomRows');
+  const focused=document.activeElement&&box.contains(document.activeElement);
+  if(focused)return;
+  box.innerHTML=rooms.length?rooms.map((r,i)=>`<div data-id="${esc(r.id)}">
+    <input value="${esc(r.name)}" data-f="name" aria-label="Room name">
+    <input value="${esc(r.type||'')}" data-f="type" aria-label="Room type" placeholder="Type">
+    <input value="${esc(r.rate??'')}" data-f="rate" type="number" min="0" aria-label="Nightly rate" placeholder="Rate ₹">
+    <span style="display:flex;gap:6px"><button type="button" data-a="up" aria-label="Move up" ${i?'':'disabled'}>&#8593;</button><button type="button" data-a="del" class="danger">Remove</button></span>
+  </div>`).join(''):`<p class="muted">${loaded.r?'No rooms yet. Add your first one below.':'Loading rooms…'}</p>`;
+}
+$('roomRows').addEventListener('change',async e=>{
+  const row=e.target.closest('[data-id]'),f=e.target.dataset.f;if(!row||!f)return;
+  const v=f==='rate'?(e.target.value===''?null:+e.target.value):e.target.value.trim();
+  if(f==='name'&&!v){toast('A room needs a name');renderRooms();return}
+  await save(db.doc('rooms/'+row.dataset.id).update({[f]:v}),'Room updated');
+});
+$('roomRows').addEventListener('click',async e=>{
+  const a=e.target.closest('[data-a]');if(!a)return;
+  const id=a.closest('[data-id]').dataset.id,i=rooms.findIndex(r=>r.id===id);
+  if(a.dataset.a==='del'){
+    const n=live().filter(b=>b.roomId===id&&b.checkOut>=today()).length;
+    if(n){toast(`${roomName(id)} has ${n} upcoming booking${n>1?'s':''}. Move or cancel them first.`);return}
+    if(a.dataset.sure!=='1'){a.dataset.sure='1';a.textContent='Tap again to remove';setTimeout(()=>{a.dataset.sure='';a.textContent='Remove'},3000);return}
+    await save(db.doc('rooms/'+id).delete(),'Room removed');
+  }
+  if(a.dataset.a==='up'&&i>0){
+    const x=rooms[i-1],y=rooms[i];
+    await save(db.doc('rooms/'+y.id).update({order:x.order??i-1}),null);
+    await save(db.doc('rooms/'+x.id).update({order:y.order??i}),null);
+  }
+});
+$('addRoom').addEventListener('submit',async e=>{
+  e.preventDefault();if(!ready())return;
+  const max=rooms.reduce((m,r)=>Math.max(m,+r.order||0),0);
+  const r={name:$('rName').value.trim(),type:$('rType').value.trim(),rate:$('rRate').value===''?null:+$('rRate').value,order:rooms.length?max+1:0};
+  if(!r.name)return;
+  if(await save(db.collection('rooms').doc().set(r),'Room added')){$('rName').value='';$('rType').value='';$('rRate').value='';$('rName').focus()}
+});
+
+/* ---------- booking form ---------- */
+const dlg=$('dlg');
+function openBooking(b,pre={}){
+  if(!rooms.length){setView('rooms');toast('Add a room first');return}
+  editing=b?b.id:null;
+  $('dTitle').textContent=b?'Edit booking':'New booking';
+  $('fRoom').innerHTML=rooms.map(r=>`<option value="${esc(r.id)}">${esc(r.name)}${r.type?' · '+esc(r.type):''}</option>`).join('')+(b&&!rooms.some(r=>r.id===b.roomId)?`<option value="${esc(b.roomId)}">Removed room</option>`:'');
+  const v=b||{guest:'',phone:'',email:'',roomId:pre.roomId||rooms[0].id,status:'confirmed',checkIn:pre.checkIn||today(),checkOut:addDays(pre.checkIn||today(),1),adults:2,children:0,source:'Phone',idNote:'',notes:''};
+  $('fGuest').value=v.guest||'';$('fPhone').value=v.phone||'';$('fEmail').value=v.email||'';
+  $('fRoom').value=v.roomId;$('fStat').value=STAT[v.status]?v.status:'confirmed';
+  $('fIn').value=v.checkIn;$('fOut').value=v.checkOut;$('fAd').value=v.adults??2;$('fCh').value=v.children??0;
+  $('fSrc').value=v.source||'Other';$('fId').value=v.idNote||'';$('fNote').value=v.notes||'';
+  $('delBtn').hidden=!b;$('delBtn').dataset.sure='';$('delBtn').textContent='Delete';
+  check();
+  dlg.showModal();$('fGuest').focus();
+}
+$('newBtn').onclick=()=>openBooking(null);
+$('cancelBtn').onclick=()=>dlg.close();
+
+function conflicts(){
+  const r=$('fRoom').value,i=$('fIn').value,o=$('fOut').value,s=$('fStat').value;
+  if(!i||!o||s==='cancelled')return {hard:[],soft:[]};
+  const over=live().filter(b=>b.id!==editing&&b.roomId===r&&b.checkIn<o&&i<b.checkOut);
+  const hard=HOLDS.has(s)?over.filter(b=>HOLDS.has(b.status)):[];
+  return {hard,soft:over.filter(b=>!hard.includes(b))};
+}
+function check(){
+  const i=$('fIn').value,o=$('fOut').value,w=$('fWarn');
+  w.className='full warn';w.textContent='';
+  const n=i&&o?diff(i,o):0;
+  const rate=rooms.find(r=>r.id===$('fRoom').value)?.rate;
+  $('fNights').textContent=n>0?`${n} night${n>1?'s':''}, ${fmt(i,{weekday:'short',day:'numeric',month:'short'})} to ${fmt(o,{weekday:'short',day:'numeric',month:'short'})}`+(rate?` · about ₹${(rate*n).toLocaleString('en-IN')} at the room rate`:''):'';
+  if(i&&o&&n<=0){w.className='full warn err';w.textContent='Check out must be after check in.';return false}
+  const c=conflicts();
+  if(c.hard.length){w.className='full warn err';w.textContent=`This room is already booked: ${c.hard.map(b=>`${b.guest} (${fmt(b.checkIn)} – ${fmt(b.checkOut)})`).join(', ')}. Choose another room or dates.`;return false}
+  if(c.soft.length){w.className='full warn soft';w.textContent=`Overlaps ${c.soft.map(b=>`${b.guest}'s ${STAT[b.status]?.toLowerCase()||'booking'} (${fmt(b.checkIn)} – ${fmt(b.checkOut)})`).join(', ')}. You can still save.`}
+  return true;
+}
+for(const id of ['fRoom','fIn','fOut','fStat'])$(id).addEventListener('input',()=>{if(id==='fIn'&&$('fIn').value&&$('fOut').value<=$('fIn').value)$('fOut').value=addDays($('fIn').value,1);check()});
+
+$('bf').addEventListener('submit',async e=>{
+  e.preventDefault();if(!ready())return;
+  if(!check())return;
+  const old=editing?books.find(b=>b.id===editing):null;
+  const b={guest:$('fGuest').value.trim(),phone:$('fPhone').value.trim(),email:$('fEmail').value.trim(),roomId:$('fRoom').value,status:$('fStat').value,
+    checkIn:$('fIn').value,checkOut:$('fOut').value,adults:+$('fAd').value||0,children:+$('fCh').value||0,source:$('fSrc').value,idNote:$('fId').value.trim(),notes:$('fNote').value.trim(),
+    createdAt:old?.createdAt||new Date().toISOString(),updatedAt:new Date().toISOString()};
+  if(!b.guest){$('fGuest').focus();return}
+  $('saveBtn').disabled=true;
+  const ref=editing?db.doc('bookings/'+editing):db.collection('bookings').doc();
+  const ok=await save(ref.set(b),editing?'Booking updated':'Booking saved');
+  $('saveBtn').disabled=false;
+  if(ok)dlg.close();
+});
+$('delBtn').onclick=async()=>{
+  const d=$('delBtn');
+  if(d.dataset.sure!=='1'){d.dataset.sure='1';d.textContent='Tap again to delete for good';return}
+  if(await save(db.doc('bookings/'+editing).delete(),'Booking deleted'))dlg.close();
+};
+
+/* ---------- data ---------- */
+function ready(){
+  if(!db){toast('Still connecting to the shared bookings…');return false}
+  if(!canWrite){toast('You can view bookings but not change them. Ask the owner for Contributor access.');return false}
+  return true;
+}
+async function save(p,msg){
+  try{await p;if(msg)toast(msg);return true}
+  catch(err){
+    const c=err?.code;
+    if(c==='invalid_argument'){canWrite=false;status('You can view bookings but not change them. Ask the owner to give you Contributor access.')}
+    else if(c==='quota_exceeded')toast('Storage is full. Delete old cancelled bookings, then try again.');
+    else toast('Could not save. Check your connection and try again.');
+    return false;
+  }
+}
+
+async function boot(){
+  const tm=setTimeout(()=>{if(!loaded.r||!loaded.b)status('Can\'t reach the shared bookings yet. What you see may be out of date.')},10000);
+  db=await window.claude?.use?.('db');
+  if(!db){clearTimeout(tm);status('Bookings are only available when you open this page signed in to Claude, from the link the owner shared with you.');loaded.r=loaded.b=true;render();return}
+  db.collection('rooms').onSnapshot(s=>{
+    rooms=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(+a.order||0)-(+b.order||0)||String(a.name).localeCompare(String(b.name)));
+    if(!s.metadata.fromCache)loaded.r=true;
+    if(loaded.r&&loaded.b){clearTimeout(tm);status('')}
+    render();
+  },err=>{clearTimeout(tm);status('The shared bookings are unavailable right now. Reopen the page later.')});
+  db.collection('bookings').onSnapshot(s=>{
+    books=s.docs.map(d=>({id:d.id,...d.data()})).filter(b=>b.checkIn&&b.checkOut);
+    if(!s.metadata.fromCache)loaded.b=true;
+    if(loaded.r&&loaded.b){clearTimeout(tm);status('')}
+    render();
+    if(dlg.open)check();
+  },err=>{clearTimeout(tm);status('The shared bookings are unavailable right now. Reopen the page later.')});
+  try{const u=await window.claude.use('user');const w=u&&await u.can?.('data.write');if(w===false){canWrite=false;status('You can view bookings but not change them. Ask the owner to give you Contributor access.')}}catch{}
+}
+render();
+boot();
+}
+</script>
+</body>
+</html>
