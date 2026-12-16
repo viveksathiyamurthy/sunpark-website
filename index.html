@@ -104,7 +104,8 @@ label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--soft)}
 input,select,textarea{font:16px Outfit,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px;width:100%}
 .ok{display:none;margin-top:12px;background:var(--panel);border-radius:12px;padding:14px;border:2px solid var(--sun)}
 .ok pre{white-space:pre-wrap;font:15px/1.5 Outfit,sans-serif;margin:8px 0 12px}
-#contactLine:empty{display:none}
+#contactLine{font-size:19px;font-weight:600}#contactLine:empty{display:none}
+.ok .btn.ghost{color:var(--ink)}
 
 footer{background:#081419;color:#c9d6d6;padding:32px max(5vw,16px)}
 footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
@@ -247,7 +248,7 @@ footer a{color:#fff8e6}
   <div class="wrap two">
     <div>
       <h2>Book your stay</h2>
-      <p class="lead">Book online through Agoda, or send us your dates and we'll confirm availability and the price.</p>
+      <p class="lead">Book online through Agoda, or call or WhatsApp us with your dates and we'll confirm availability and the price.</p>
       <div class="cards">
         <a href="https://www.agoda.com/en-in/sun-park-home-stay/hotel/malvan-in.html" target="_blank" rel="noopener"><b>Book on Agoda &#8599;</b><span>Live prices and instant booking</span></a>
         <a href="https://share.google/POmUbVWlh58rKbFbe" target="_blank" rel="noopener"><b>Find us on Google &#8599;</b><span>Map, directions and reviews</span></a>
@@ -266,9 +267,9 @@ footer a{color:#fff8e6}
         <div class="full"><button class="btn" type="submit">Prepare enquiry</button></div>
       </form>
       <div class="ok" id="ok" role="status" style="color:var(--ink)">
-        <b>Your enquiry is ready.</b> Copy it and send it to us. It has not been sent yet.
+        <b>Your enquiry is ready.</b> Send it to us on WhatsApp, or copy it. It has not been sent yet.
         <pre id="okText"></pre>
-        <button class="btn" type="button" id="copy">Copy enquiry</button>
+        <div class="row"><a class="btn" id="wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a><button class="btn ghost" type="button" id="copy">Copy enquiry</button></div>
       </div>
     </div>
   </div>
@@ -278,6 +279,7 @@ footer a{color:#fff8e6}
 <footer>
   <div class="wrap">
     <div><b style="color:#fff8e6;font-size:19px">Sun Park Home Stay</b><br>Malvan, Sindhudurg, Maharashtra</div>
+    <div id="footContact"></div>
     <div><a href="https://www.agoda.com/en-in/sun-park-home-stay/hotel/malvan-in.html" target="_blank" rel="noopener">Agoda</a> · <a href="https://share.google/POmUbVWlh58rKbFbe" target="_blank" rel="noopener">Google</a></div>
     <div>© <span id="yr"></span> Sun Park Home Stay</div>
   </div>
@@ -286,7 +288,7 @@ footer a{color:#fff8e6}
 <script>
 {
 /* Fill these in to show them on the page. Empty values stay hidden. */
-const CONTACT={phone:'',whatsapp:'',email:''};
+const CONTACT={phone:'+91 94225 84768',whatsapp:'+91 94225 84768',email:''};
 
 const $=id=>document.getElementById(id);
 const bed=(n)=>`<svg viewBox="0 0 46 30" aria-hidden="true"><rect x="2" y="12" width="42" height="10" rx="3" fill="var(--sunk)"/><rect x="2" y="6" width="${n==2?18:10}" height="8" rx="3" fill="#5cc6cf"/>${n==2?'<rect x="24" y="6" width="18" height="8" rx="3" fill="#5cc6cf"/>':''}<path d="M4 22v6M42 22v6" stroke="var(--ink)" stroke-width="3"/></svg>`;
@@ -321,6 +323,7 @@ if(CONTACT.phone)parts.push(`Phone <a href="tel:${CONTACT.phone.replace(/\s/g,''
 if(CONTACT.whatsapp)parts.push(`WhatsApp <a href="https://wa.me/${CONTACT.whatsapp.replace(/\D/g,'')}" target="_blank" rel="noopener">${CONTACT.whatsapp}</a>`);
 if(CONTACT.email)parts.push(`Email <a href="mailto:${CONTACT.email}">${CONTACT.email}</a>`);
 $('contactLine').innerHTML=parts.join(' · ');
+$('footContact').innerHTML=parts.join('<br>');
 
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
@@ -332,6 +335,7 @@ $('enq').addEventListener('submit',e=>{
   const n=Math.round((new Date($('eOut').value+'T00:00')-new Date($('eIn').value+'T00:00'))/864e5);
   const msg=$('eMsg').value.trim();
   $('okText').textContent=`Hello Sun Park Home Stay,\nI'd like to book the house.\n\nName: ${$('eName').value}\nPhone: ${$('ePhone').value}\nDates: ${nice($('eIn').value)} to ${nice($('eOut').value)} (${n} night${n>1?'s':''})\nGuests: ${$('eAd').value} adults, ${$('eCh').value} children`+(msg?`\nNote: ${msg}`:'');
+  $('wa').href=`https://wa.me/${CONTACT.whatsapp.replace(/\D/g,'')}?text=${encodeURIComponent($('okText').textContent)}`;
   $('ok').style.display='block';
 });
 $('eOut').addEventListener('input',()=>$('eOut').setCustomValidity(''));

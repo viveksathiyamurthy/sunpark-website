@@ -22,6 +22,6 @@ From the Agoda listing (https://www.agoda.com/en-in/sun-park-home-stay/hotel/mal
 
 ## Still to do
 
-- Add phone, WhatsApp and email: fill in `CONTACT` at the top of the script in `index.html` (empty values stay hidden).
+- Add an email address: fill in `CONTACT.email` at the top of the script in `index.html` (empty values stay hidden).
 - Confirm check-in and check-out times and the cancellation rule.
 - Add real photos of the house (the page uses illustrations for now).
