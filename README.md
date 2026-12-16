@@ -37,9 +37,27 @@ The booked dates come from the one line of JSON between `<!-- AVAILABILITY:START
 
 A scheduled task ("Sun Park: update Rooms tonight board") rewrites that line on the live page from the owner app's database every 4 hours. Only room names and dates go onto the website, never guest names or phone numbers. The copy of `index.html` in this repo isn't updated by the task.
 
+## Rooms in the owner app
+
+| Square on website | Room | AC | Beds |
+|---|---|---|---|
+| 1 | 101 | AC | 1 double bed |
+| 2 | 102 | AC | 1 double bed |
+| 3 | 103 | Non-AC | 1 double bed |
+| 4 | 201 | Non-AC | 1 double bed |
+| 5 | 202 | AC | 1 double bed |
+| 6 | 203 | AC | 1 double bed |
+| 7 | 204 | Non-AC | 1 double bed |
+| 8 | 301 | AC | 4 beds |
+| 9 | 302 | AC | 3 beds |
+| 10 | 303 | AC | 4 beds |
+| 11 | 304 | AC | 5 beds |
+
+101–204 are the old hotel, 301–304 the new hotel. Room numbers are used only in the owner app; the website shows squares 1–11 in this order, by beds and AC.
+
 ## Where the website facts come from
 
-Rooms, from the owner (16 Dec 2026): 11 rooms, 8 AC and 3 non-AC.
+Rooms, from the owner (16 Dec 2026): 11 rooms, 8 AC and 3 non-AC, numbered as in the table above.
 - Old wing: 7 double rooms (4 AC, 3 non-AC). The bed sleeps 2; an extra bed for a third guest is ₹100.
 - New wing: 4 family rooms with 5, 4, 4 and 3 beds. One extra mattress can be added to any of them for ₹200. These are shown as AC (8 AC rooms minus the 4 in the old wing).
 
