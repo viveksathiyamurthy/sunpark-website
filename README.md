@@ -16,6 +16,20 @@ Both are published as Claude pages (claude.ai artifacts):
 
 The owner app keeps rooms and bookings in the artifact's shared database (`claude.use("db")`, collections `rooms` and `bookings`). Only people the owner shares it with as Contributor or above can read or change bookings. Opened outside claude.ai, the app shows a notice instead of data.
 
+## Rooms tonight board
+
+The website's "Rooms tonight" section shows the 11 rooms as squares: white is available, dark is booked. Its data is the one line of JSON between `<!-- AVAILABILITY:START -->` and `<!-- AVAILABILITY:END -->` in `index.html`:
+
+```json
+{"date":"YYYY-MM-DD","updated":"YYYY-MM-DDTHH:MM+05:30","rooms":[["Double, AC",0], ...]}
+```
+
+- `date` is tonight's date in India time. If it isn't today when a guest opens the page, the board shows every room as available and asks them to call or WhatsApp.
+- `rooms` lists the owner app's rooms in their calendar order, with each room's `web` name and 1 for booked or 0 for available.
+- A room is booked tonight when a booking for it has status `confirmed` or `checked-in` and `checkIn <= tonight < checkOut`. Enquiries and cancelled bookings don't count.
+
+A scheduled task updates the live page from the owner app's database about once an hour. Only booked/free goes onto the website, never guest names or phone numbers. The copy of `index.html` in this repo isn't updated by the task.
+
 ## Where the website facts come from
 
 Rooms, from the owner (16 Dec 2026): 11 rooms, 8 AC and 3 non-AC.

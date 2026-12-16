@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sun Park Home Stay</title>
-<meta name="claude:search" content="Website for Sun Park Home Stay, an 11-room homestay in Malvan on the Konkan coast: illustrated hero of the sea, Sindhudurg Fort and coconut palms, double and family rooms with extra-bed prices, nearby sights with distances, how to get there, and links to book on Agoda or send an enquiry. Sea blue, palm green and sun gold, like a holiday rental homepage.">
+<meta name="claude:search" content="Website for Sun Park Home Stay, an 11-room homestay in Malvan on the Konkan coast: illustrated hero of the sea, Sindhudurg Fort and coconut palms, double and family rooms with extra-bed prices, a board of the 11 rooms showing which are free or booked tonight, nearby sights with distances, how to get there, and links to book on Agoda or send an enquiry. Sea blue, palm green and sun gold, like a holiday rental homepage.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -73,6 +73,22 @@ header .btn{padding:10px 18px;min-height:44px}
 .amen li{display:flex;gap:12px;align-items:center;font-weight:600}
 .amen svg{width:40px;height:40px;flex:none}
 
+.avail{padding-top:0}
+.ahead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.ahead .lead{margin:0}
+.akey{display:flex;gap:18px;font-size:14.5px;color:var(--soft)}
+.akey span{display:flex;align-items:center;gap:8px}
+.sq{display:inline-block;width:18px;height:18px;border-radius:5px;background:#fff;border:2px solid #b9c7c4}
+.sq.bk{background:#123f4a;border-color:#123f4a}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-bottom:12px}
+@media(min-width:1100px){.board{grid-template-columns:repeat(11,minmax(0,1fr))}}
+:root[data-theme=dark] .board div.bk{border-color:#3d7f8f}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .board div.bk{border-color:#3d7f8f}}
+.board div{aspect-ratio:1;border-radius:12px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;background:#fff;color:#10262b;border:2px solid #d7e0de}
+.board div.bk{background:#123f4a;color:#e6f0ee;border-color:#123f4a}
+.board b{font-size:22px;line-height:1}
+.board span{font-size:13px;line-height:1.25}
+.board em{font-style:normal;font-size:13px;font-weight:700}
 .near{background:var(--panel)}
 .places{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:26px}
 @media(max-width:1000px){.places{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -128,7 +144,7 @@ footer a{color:#fff8e6}
       <svg width="32" height="32" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="18" r="9" fill="#f4a51c"/><g stroke="#f4a51c" stroke-width="2.4" stroke-linecap="round"><path d="M17 2v4M5 8l3 3M29 8l-3 3M1 20h4M29 20h4"/></g><path d="M1 25c5-3 10-3 16 0s11 3 16 0v9H1z" fill="#5cc6cf"/></svg>
       Sun Park Home Stay
     </a>
-    <nav aria-label="Main"><a href="#rooms">Rooms</a><a href="#nearby">Nearby</a><a href="#getting-here">Getting here</a><a href="#good-to-know">Good to know</a></nav>
+    <nav aria-label="Main"><a href="#rooms">Rooms</a><a href="#tonight">Tonight</a><a href="#nearby">Nearby</a><a href="#getting-here">Getting here</a><a href="#good-to-know">Good to know</a></nav>
     <a class="btn" href="#book">Book</a>
   </div>
 </header>
@@ -203,6 +219,23 @@ footer a{color:#fff8e6}
     <ul class="amen" id="amen"></ul>
   </div>
 </section>
+
+<section class="band avail" id="tonight" aria-labelledby="tonightTitle">
+  <div class="wrap">
+    <div class="ahead">
+      <div>
+        <h2 id="tonightTitle">Rooms tonight</h2>
+        <p class="lead" id="availSum"></p>
+      </div>
+      <div class="akey"><span><i class="sq"></i>Available</span><span><i class="sq bk"></i>Booked</span></div>
+    </div>
+    <div class="board" id="board"></div>
+    <p class="note" id="availNote"></p>
+  </div>
+</section>
+<!-- AVAILABILITY:START -->
+<script type="application/json" id="availData">{"date":"2026-12-16","updated":"2026-12-16T16:40+05:30","rooms":[["Double, AC",0],["Double, AC",0],["Double, AC",0],["Double, AC",0],["Double, non-AC",0],["Double, non-AC",0],["Double, non-AC",0],["Family, 5 beds",0],["Family, 4 beds",0],["Family, 4 beds",0],["Family, 3 beds",0]]}</script>
+<!-- AVAILABILITY:END -->
 
 <section class="band near" id="nearby">
   <div class="wrap">
@@ -348,6 +381,20 @@ $('enq').addEventListener('submit',e=>{
 });
 $('eOut').addEventListener('input',()=>$('eOut').setCustomValidity(''));
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('okText').textContent);$('copy').textContent='Copied'}catch{$('copy').textContent='Select the text above to copy'}});
+}
+
+{
+let a=null;try{a=JSON.parse(document.getElementById('availData').textContent)}catch{}
+const rooms=a&&Array.isArray(a.rooms)?a.rooms:[];
+const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata'}).format(new Date());
+const fresh=a&&a.date===today;
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('board').innerHTML=rooms.map((r,i)=>{const bk=fresh&&r[1];return `<div class="${bk?'bk':''}" aria-label="Room ${i+1}, ${esc(r[0])}, ${bk?'booked':'available'}"><b>${i+1}</b><span>${esc(r[0])}</span><em>${bk?'Booked':'Available'}</em></div>`}).join('');
+const free=rooms.filter(r=>!(fresh&&r[1])).length;
+const up=a&&a.updated?new Date(a.updated):null;
+const when=up&&!isNaN(up)?up.toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'';
+if(fresh){document.getElementById('availSum').textContent=`${free} of ${rooms.length} rooms available tonight`;document.getElementById('availNote').textContent=`Updated ${when}, about once an hour. Call or WhatsApp to confirm before you travel.`}
+else{document.getElementById('availSum').textContent='Call or WhatsApp us for tonight\'s availability';document.getElementById('availNote').textContent=when?`Room status was last updated ${when}.`:''}
 }
 </script>
 </body>
