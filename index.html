@@ -469,6 +469,45 @@ lb.addEventListener('touchend',e=>{if(x0==null)return;const d=e.changedTouches[0
 })();
 </script>
 
+<section class="band bk2" id="book" data-tone="light" aria-labelledby="bookTitle">
+  <div class="wrap">
+    <div class="eye">Booking</div>
+    <h2 id="bookTitle">Check availability and book</h2>
+    <p class="lead">Choose your dates, tap the rooms you want, and send us the request on WhatsApp. We'll confirm your booking and the price.</p>
+    <div class="dates">
+      <label>From<input type="date" id="dFrom" required></label>
+      <label>Till<input type="date" id="dTill" required></label>
+      <p class="nights" id="nights"></p>
+    </div>
+    <div class="ahead">
+      <p class="lead" id="availSum"></p>
+      <div class="akey"><span><i class="sq"></i>Available</span><span><i class="sq pt"></i>Partly free</span><span><i class="sq bk"></i>Booked</span><span><i class="sq sel"></i>Your pick</span></div>
+    </div>
+    <div class="board" id="board" role="group" aria-label="Rooms"></div>
+    <p class="note" id="availNote"></p>
+    <div class="two" style="margin-top:28px">
+      <form id="enq" novalidate>
+        <p class="full pick" id="pick"></p>
+        <label>Name<input id="eName" autocomplete="name" required></label>
+        <label>Phone<input id="ePhone" type="tel" autocomplete="tel" required></label>
+        <label>Adults<input id="eAd" type="number" min="1" value="2"></label>
+        <label>Children<input id="eCh" type="number" min="0" value="0"></label>
+        <label class="full">Message<textarea id="eMsg" rows="3" placeholder="Arrival time, extra beds, occasion..."></textarea></label>
+        <div class="full row"><a class="btn" id="wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a><button class="btn ghost" type="button" id="copy">Copy request</button></div>
+        <p class="full note" id="formNote" style="margin:0"></p>
+      </form>
+      <div>
+        <h3>Prefer to book online?</h3>
+        <div class="cards">
+          <a href="https://www.agoda.com/en-in/sun-park-home-stay/hotel/malvan-in.html" target="_blank" rel="noopener"><b>Book on Agoda &#8599;</b><span>Live prices and instant booking</span></a>
+          <a href="https://share.google/POmUbVWlh58rKbFbe" target="_blank" rel="noopener"><b>Find us on Google &#8599;</b><span>Map and directions</span></a>
+        </div>
+        <p id="contactLine"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- AVAILABILITY:START -->
 <script type="application/json" id="availData">{"updated":"2026-12-16T17:05+05:30","rooms":[["1 double bed, AC",[]],["1 double bed, AC",[]],["1 double bed, non-AC",[]],["1 double bed, non-AC",[]],["1 double bed, AC",[]],["1 double bed, AC",[]],["1 double bed, non-AC",[]],["4 beds, AC",[]],["3 beds, AC",[]],["4 beds, AC",[]],["5 beds, AC",[]]]}</script>
 <!-- AVAILABILITY:END -->
@@ -518,44 +557,6 @@ lb.addEventListener('touchend',e=>{if(x0==null)return;const d=e.changedTouches[0
   </div>
 </section>
 
-<section class="band bk2" id="book" data-tone="light" aria-labelledby="bookTitle">
-  <div class="wrap">
-    <div class="eye">Booking</div>
-    <h2 id="bookTitle">Check availability and book</h2>
-    <p class="lead">Choose your dates, tap the rooms you want, and send us the request on WhatsApp. We'll confirm your booking and the price.</p>
-    <div class="dates">
-      <label>From<input type="date" id="dFrom" required></label>
-      <label>Till<input type="date" id="dTill" required></label>
-      <p class="nights" id="nights"></p>
-    </div>
-    <div class="ahead">
-      <p class="lead" id="availSum"></p>
-      <div class="akey"><span><i class="sq"></i>Available</span><span><i class="sq pt"></i>Partly free</span><span><i class="sq bk"></i>Booked</span><span><i class="sq sel"></i>Your pick</span></div>
-    </div>
-    <div class="board" id="board" role="group" aria-label="Rooms"></div>
-    <p class="note" id="availNote"></p>
-    <div class="two" style="margin-top:28px">
-      <form id="enq" novalidate>
-        <p class="full pick" id="pick"></p>
-        <label>Name<input id="eName" autocomplete="name" required></label>
-        <label>Phone<input id="ePhone" type="tel" autocomplete="tel" required></label>
-        <label>Adults<input id="eAd" type="number" min="1" value="2"></label>
-        <label>Children<input id="eCh" type="number" min="0" value="0"></label>
-        <label class="full">Message<textarea id="eMsg" rows="3" placeholder="Arrival time, extra beds, occasion..."></textarea></label>
-        <div class="full row"><a class="btn" id="wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a><button class="btn ghost" type="button" id="copy">Copy request</button></div>
-        <p class="full note" id="formNote" style="margin:0"></p>
-      </form>
-      <div>
-        <h3>Prefer to book online?</h3>
-        <div class="cards">
-          <a href="https://www.agoda.com/en-in/sun-park-home-stay/hotel/malvan-in.html" target="_blank" rel="noopener"><b>Book on Agoda &#8599;</b><span>Live prices and instant booking</span></a>
-          <a href="https://share.google/POmUbVWlh58rKbFbe" target="_blank" rel="noopener"><b>Find us on Google &#8599;</b><span>Map and directions</span></a>
-        </div>
-        <p id="contactLine"></p>
-      </div>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer data-tone="dark">
